@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Human-AI 디시전 루프 — 개념 리포트</title>
+<style>
+  :root{
+    --ink:#1c1f26; --sub:#5b6472; --line:#d9dee5; --bg:#f7f8fa; --card:#ffffff;
+    --ai:#3b6fd4; --ai-bg:#eaf0fd;
+    --human:#d4682f; --human-bg:#fdefe6;
+    --good:#2f9e63; --warn:#c23b3b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:48px 24px 100px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.7; font-size:15.5px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .back-nav{display:inline-block;color:var(--sub);font-size:13px;text-decoration:none;margin-bottom:20px}
+  .back-nav:hover{color:var(--ai)}
+  header{margin-bottom:48px}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    color:var(--human);background:var(--human-bg);padding:4px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  .part-label{
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--sub);text-transform:uppercase;
+    margin:0 0 8px;
+  }
+  h1{font-size:30px;margin:0 0 14px;letter-spacing:-.01em;line-height:1.3}
+  header .meta{color:var(--sub);font-size:13px}
+  header .meta a{color:var(--sub)}
+
+  section{margin:52px 0}
+  h2{
+    font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em
+  }
+  h2 .num{
+    font-size:13px;font-weight:700;color:#fff;background:var(--ink);
+    width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  h3{font-size:16px;margin:28px 0 10px}
+  p{margin:0 0 14px}
+  p.lead{color:var(--sub);font-size:14.5px;margin:0 0 20px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:6px}
+  strong{color:var(--ink)}
+  blockquote{
+    margin:0 0 20px;padding:14px 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:8px;color:var(--sub);font-size:14px;
+  }
+
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef0f3;font-weight:700;font-size:13px}
+  tr:last-child td{border-bottom:none}
+
+  .diagram{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px;margin:20px 0;
+  }
+  .diagram .cap{text-align:center;color:var(--sub);font-size:13px;margin-top:14px}
+
+  /* timeline */
+  .timeline{display:flex;align-items:center;flex-wrap:wrap;gap:0;justify-content:center}
+  .tl-node{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:600;text-align:center;min-width:76px}
+  .tl-arrow{color:var(--sub);font-size:17px;padding:0 5px}
+  .tl-break{position:relative;color:var(--warn);font-size:17px;padding:0 9px;font-weight:700}
+  .tl-break::after{content:"끊김";position:absolute;top:21px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:var(--warn);white-space:nowrap}
+
+  /* chain */
+  .chain{display:flex;align-items:center;gap:0;justify-content:center;flex-wrap:wrap}
+  .chain-node{
+    border-radius:10px;padding:13px 16px;text-align:center;font-size:13px;font-weight:700;
+    flex:none;width:170px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .chain-node.one{background:var(--human-bg);border:1.5px solid var(--human);color:var(--human)}
+  .chain-node.two{background:var(--good);color:#fff}
+  .chain-node.three{background:var(--ink);color:#fff}
+  .chain-arrow-wrap{display:flex;flex-direction:column;align-items:center;padding:0 8px}
+  .chain-arrow-wrap .lbl{font-size:10.5px;color:var(--sub);margin-bottom:2px}
+  .chain-arrow-wrap .ar{font-size:19px;color:var(--sub)}
+
+  /* two loop cards */
+  .loops{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .loop-card{border-radius:12px;padding:18px;border:1.5px solid}
+  .loop-card.ai{background:var(--ai-bg);border-color:var(--ai)}
+  .loop-card.human{background:var(--human-bg);border-color:var(--human)}
+  .loop-card .lt{font-size:14.5px;font-weight:700;margin-bottom:10px}
+  .loop-card.ai .lt{color:var(--ai)} .loop-card.human .lt{color:var(--human)}
+  .lc-row{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-top:1px solid rgba(0,0,0,.08)}
+  .lc-row:first-of-type{border-top:none}
+  .lc-row .k{color:var(--sub);width:72px;flex:none}
+  .lc-row .v{font-weight:600;text-align:right}
+
+  /* cycle */
+  .cycle{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+  .cy-step{background:var(--bg);border:2px solid var(--sub);border-radius:50%;width:96px;height:96px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;flex:none}
+  .cy-step .cys{font-size:9.5px;font-weight:400;color:var(--sub);margin-top:2px}
+  .cy-step.decide{border-color:var(--human);color:var(--human)}
+  .cy-step.repeat{border-style:dashed}
+  .cy-arrow{font-size:19px;color:var(--sub);padding:0 3px}
+
+  /* gauge */
+  .gauge{display:flex;gap:8px;flex-wrap:wrap}
+  .gauge .g{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 13px;text-align:center}
+  .gauge .g .gl{font-size:10.5px;color:var(--sub);margin-bottom:4px}
+  .gauge .g .gv{font-size:12.5px;font-weight:700}
+  .weights{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+  .weights span{font-size:11.5px;font-weight:600;border-radius:999px;padding:5px 12px;border:1px solid var(--line);background:var(--bg);color:var(--sub)}
+  .weights span.on{background:var(--human);color:#fff;border-color:var(--human)}
+
+  .example-box{
+    background:#f4f6f9;border:1px dashed var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:14px;
+  }
+  .example-box .et{font-weight:700;font-size:13px;color:var(--sub);margin-bottom:8px}
+
+  .status-box{border:1.5px solid #e3b974;background:#fff8ec;border-radius:12px;padding:18px 20px;font-size:14.5px}
+
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+  footer a{color:var(--sub);display:block;margin-top:5px}
+  footer .pending{color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back-nav" href="index.html">← 홈으로</a>
+
+<header>
+  <span class="eyebrow">인간·AI 인지 연구팀 · 개념 리포트</span>
+  <h1>Human‑AI 디시전 루프</h1>
+  <div class="meta">
+    원문·근거판 · 개념 정리(마크다운) · 비판적 검토 기록 — 준비 중
+    · 정리: 2026-11-29
+  </div>
+</header>
+
+<section>
+  <div class="part-label">질문</div>
+  <h2>이 연구가 던지는 질문</h2>
+  <div class="diagram" style="text-align:left">
+    <p style="margin:0 0 14px"><strong>핵심 질문</strong> — 사람과 AI가 오래 함께, 좋은 결정을 내리는 구조는 무엇인가?</p>
+    <ol>
+      <li><strong>Q1.</strong> 사람의 인사이트를 어떻게 에이전트 루프로 끌고 들어올 수 있을까?
+        <ul>
+          <li>Q1-1. 어떻게 인지적 문제를 극복할 것인가?</li>
+          <li>Q1-2. 어떤 타이밍에 인간이 개입해야 하는가?</li>
+        </ul>
+      </li>
+      <li><strong>Q2.</strong> 의사결정이 낡지 않고 지속적으로 개선될 수 있는 방법은 무엇인가?</li>
+      <li><strong>Q3.</strong> AI와 사람의 팀웍을 어떻게 평가할 것이냐?</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="part-label">문제와 난이도</div>
+  <h2><span class="num">1</span>지금 풀려는 문제와, 그게 어려운 이유</h2>
+  <p><strong>신호·정보·목적·책임이 구체적인 데이터로 존재하지 않는 복합적 경영 환경</strong> — 기업 경영, 조직 관리, 전문 서비스업 전반에 비슷한 구조가 있을 것이라는 가설이다. 아직 병원 마케팅 하나의 관찰로만 뒷받침된다. 병원 마케팅은 그중 하나의 예시로 쓴다.</p>
+  <p>지금 풀려는 문제는 단순하다 — <strong>전략이 한 번 정해지면 다시 정해지지 않고 그대로 굳는다.</strong> 리더의 말이 전략이 되고 실행으로 나가는 것까지는 잘 돌지만, 성과·시장조사가 쌓여도 그 결과가 전략으로 되돌아가지 않는다. 리더가 지시한 내용이 굳어 버리고, 루프는 동일한 지침을 반복하다가 멈추거나 일회성으로 종료된다.</p>
+  <p>이게 왜 어려운가 — <strong>AI가 더 좋아진다고 사라지는 문제가 아니다.</strong> 신호·정보·목적·책임이 지금 어디에 있는지는 AI 성능과 상관없이 정해져 있기 때문이다. 이런 환경에서 이 넷은 대부분 사람 쪽에 있다.</p>
+  <table>
+    <tr><th></th><th>지금 있는 곳</th><th>일반형 예</th><th>(병원 마케팅 예)</th></tr>
+    <tr><td><strong>신호</strong></td><td>희소하고 늦다</td><td>전략 실행 빈도가 낮고, 돌아오는 피드백이 드물다</td><td>채널당 주 1~2회 게시, 검색 순위는 몇 달</td></tr>
+    <tr><td><strong>정보</strong></td><td>데이터 밖</td><td>고객 관계·현장에서 들은 말·암묵적 조직 지식</td><td>소개로 온 신환, 상담실 대화</td></tr>
+    <tr><td><strong>목적</strong></td><td>사람에게</td><td>조직 문화·브랜드·다루지 않는 영역·규제의 선</td><td>톤, 다루지 않는 진료, 의료광고의 선</td></tr>
+    <tr><td><strong>책임·정당성</strong></td><td>사람에게</td><td>최종 결정권자 승인 없이는 실행하지 않는다</td><td>원장 승인 없이는 발행하지 않는다</td></tr>
+  </table>
+  <p>이 넷이 사람 쪽에 있을 때, AI 혼자 도는 루프는 구조적으로 막힌다. 그래서 사람을 루프의 <strong>요소</strong>로 넣어야 한다 — 문제는 "어떻게 넣어야 오래 가는가"다.</p>
+</section>
+
+<section>
+  <div class="part-label">현재 상황</div>
+  <h2><span class="num">2</span>루프를 돌리는 두 가지 방법</h2>
+  <p>이 난이도 앞에서, 가설(전략)을 다시 정하는 동력은 둘로 갈린다.</p>
+  <div class="diagram">
+    <div class="loops">
+      <div class="loop-card ai">
+        <div class="lt">KPI 기반 자율형 루프</div>
+        <div class="lc-row"><span class="k">근거</span><span class="v">수치 — 검증</span></div>
+        <div class="lc-row"><span class="k">누가</span><span class="v">상위 에이전트(여러 조직·사례 합산 판정)</span></div>
+        <div class="lc-row"><span class="k">주기</span><span class="v">데이터가 쌓이는 시간</span></div>
+        <div class="lc-row"><span class="k">바꾸는 것</span><span class="v">만드는 방식·공용 기본값</span></div>
+      </div>
+      <div class="loop-card human">
+        <div class="lt">사람이 포함된 디시전 루프</div>
+        <div class="lc-row"><span class="k">근거</span><span class="v">사람의 판단 — 결정</span></div>
+        <div class="lc-row"><span class="k">누가</span><span class="v">리더</span></div>
+        <div class="lc-row"><span class="k">주기</span><span class="v">사람의 리듬(주간 질문)</span></div>
+        <div class="lc-row"><span class="k">바꾸는 것</span><span class="v">이 조직만의 방향</span></div>
+      </div>
+    </div>
+  </div>
+  <p><strong>자율형</strong>은 반응이 많은 환경(대규모 광고)에서는 그것만으로 돈다. 하지만 이런 환경은 반응이 적어 검증에 필요한 수치가 쌓이는 데 오래 걸린다. <strong>사람형</strong>은 반대로 수치를 안 기다려도 되지만, 지금은 그 루프 자체가 설계돼 있지 않아서 묻지 않으면 묻힌 채로 굳는다. <strong>이 리포트는 후자, 사람이 포함된 디시전 루프에 집중한다.</strong></p>
+</section>
+
+<section>
+  <div class="part-label">문제 제기</div>
+  <h2><span class="num">3</span>사람이 포함된 디시전 루프는 왜 제대로 돌기 어려운가?</h2>
+  <p>실제로 도는 흐름은 이렇다.</p>
+  <div class="diagram">
+    <div class="timeline">
+      <div class="tl-node">리더의 지시(지침)</div><div class="tl-arrow">→</div>
+      <div class="tl-node">전략</div><div class="tl-arrow">→</div>
+      <div class="tl-node">제작</div><div class="tl-arrow">→</div>
+      <div class="tl-node">발행</div><div class="tl-arrow">→</div>
+      <div class="tl-node">추적</div><div class="tl-break">⇢✕⇢</div>
+      <div class="tl-node">전략</div>
+    </div>
+    <div class="cap">발행까지는 잘 돈다. 추적(성과·시장조사)도 자동으로 쌓인다. 끊기는 곳은 <strong>추적 → 전략</strong>.</div>
+  </div>
+  <p>문제는 <strong>그 결과가 전략으로 되돌아가지 않는다</strong>는 것이다 — 전략은 처음 정한 날 그대로 굳고, 에이전트는 받은 전략을 반복할 뿐이다.</p>
+  <p>끊기는 이유는 데이터가 없어서가 아니라 <strong>다시 볼 계기가 오지 않아서</strong>다. 측정을 기다리는 루프는 몇 달 동안 아무것도 다시 정하지 않는다.</p>
+</section>
+
+<section>
+  <div class="part-label">해결 방안</div>
+  <h2><span class="num">4</span>디시전 루프의 작동 방식 — 가설·실행·근거·대안 제시·결정</h2>
+  <p>전략을 지시문이 아니라 가설로 본다. "맞다/틀리다"로 확정하지 않고, 근거가 쌓이는 대로 확신과 비중을 조금씩 옮긴다.</p>
+  <div class="diagram">
+    <div class="cycle">
+      <div class="cy-step">리더의 지침<div class="cys">지시·지침</div></div>
+      <div class="cy-arrow">→</div>
+      <div class="cy-step">가설<div class="cys">전략=가설</div></div>
+      <div class="cy-arrow">→</div>
+      <div class="cy-step">실행<div class="cys">전략 실행</div></div>
+      <div class="cy-arrow">→</div>
+      <div class="cy-step">근거<div class="cys">수치·현장 말</div></div>
+      <div class="cy-arrow">→</div>
+      <div class="cy-step decide">대안 제시<div class="cys">에이전트 제안</div></div>
+      <div class="cy-arrow">→</div>
+      <div class="cy-step repeat">리더의 지침<div class="cys">확신·비중 반영</div></div>
+    </div>
+    <div class="cap"><strong>"대안 제시"</strong>가 이 루프의 핵심이다 — 근거를 보고 에이전트가 선택지를 만드는 지점이다. 처음과 끝이 똑같이 "리더의 지침"(점선)인 것은 루프가 거기로 돌아가 닫힌다는 뜻이다 — 그 결과가 <strong>다음 실행이 읽는 자리</strong>(시작 메모 등)에 쓰여야만 닫힌다.</div>
+  </div>
+
+  <h3>제안은 이렇게 만든다</h3>
+  <ul>
+    <li>한 번에 하나, 선택지와 근거 한 줄씩 — 리더가 "그래" / "아니" / "이렇게"로 답할 수 있게</li>
+    <li>리더의 주의력이 가장 귀한 자원이다 — "답이 없으면 이 방향으로 하겠습니다"처럼 기본값을 붙인다. 답이 없어도 루프는 멈추지 않고, 반응·무반응 자체가 다음 신호가 된다</li>
+  </ul>
+
+  <h3>결정은 두 방향에서 온다</h3>
+  <ul>
+    <li><strong>리더가 먼저 꺼낸 말</strong> — 대화 속 한마디가 새 가설이 되거나 기존 가설을 다시 정한다. 받아 적는 것이 이 루프의 절반이다</li>
+    <li><strong>에이전트가 올린 제안</strong> — 때가 된 가설, 새 정보 중에서 리더가 고를 것 하나를 만든다</li>
+  </ul>
+  <p><strong>보이게 한다</strong> — 리더가 자기 결정이 실행 결과로 나온 것을 봐야 다음 결정을 부른다.</p>
+
+  <h3>예(병원 마케팅) — 원장이 "내 논문이 많이 나오게 해 줘"라고 했을 때</h3>
+  <div class="example-box">
+    <div class="et">받아 적기 → 목적 읽기 → 근거 대어 보기 → 가설로 세우기 → 반영 → 형태 확인</div>
+    <ol>
+      <li><strong>받아 적기</strong> — 따지지 않고 받는다. 해석은 하지 않는다.</li>
+      <li><strong>목적 읽기</strong> — 말 그대로는 "논문을 많이", 행동에서 읽는 목적은 전문성으로 신뢰 + 개인 브랜드.</li>
+      <li><strong>근거 대어 보기</strong> — 논문 단독 소재는 약했고, 질문에 답하는 글은 강했다.</li>
+      <li><strong>가설로 세우기</strong> — "질문의 답 속에 논문 한 단락" + "홈페이지·프로필에 논문 자리"로 형태를 바꿔 두 목적을 함께 채운다.</li>
+      <li><strong>읽히는 자리에 반영</strong> — 다음 제작이 읽는 자리(시작 메모 등)에 한 줄로 적는다.</li>
+      <li><strong>원장께 형태 확인</strong> — 근거 한 줄과 선택지, 기본값으로 다시 묻는다. 나중에 근거가 확인하거나 뒤집는다.</li>
+    </ol>
+  </div>
+  <p>이 루프가 <strong>잘 도는지</strong>는 검증된 가설 수가 아니라 — 낡은 가설(다시 볼 때가 지났는데 아무도 다시 정하지 않은 가설)이 있는가, 리더가 반응했나, 다시 정한 뒤 실행이 실제로 그에 맞게 나왔나로 본다.</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>리더의 지시는 전략 문서이자 가설 목록이다</h2>
+  <p>전략을 가설로 보면, 전략 문서는 <strong>가설 목록</strong>이 된다 — 가설마다 확신·비중을 매겨 추적해야 하니, 모아놓은 문서는 곧 그 목록이다. 지시문으로 쓰인 문서가 낡는 이유도 여기서 보인다 — "언제 다시 볼지", "누가 다시 정했는지"를 적을 자리가 없기 때문이다.</p>
+  <ul>
+    <li>디시전 루프의 목적은 <strong>전략 문서가 낡지 않게 하는 것</strong>이다. 줄마다 "다시 정한 기록"과 "다음 볼 때"가 있으면, 문서를 열어 보는 것만으로 루프가 도는지 보인다.</li>
+    <li>방향 줄(사업 영역·메시지·채널 비중)은 디시전 루프가, 만드는 방식 줄은 자율형 루프가 다시 정한다 — 같은 문서를 지키되 맡는 줄이 다르다.</li>
+    <li>전략 문서는 기본 메모(시작 메모)와 별도 문서로 두고, <strong>읽고 쓰는 것은 전략 판단 태스크 하나뿐</strong>이다. 해석이 한 곳에서만 일어나야 여러 태스크가 저마다 다르게 해석해 흔들리지 않는다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">6</span>가설은 확신·비중으로 추적된다</h2>
+  <p>회차마다 "맞다/틀리다"를 판정하지 않는다. 근거를 한 줄 쌓고, 그 결과로 확신(약함·보통·강함 + 추세)과 비중(주력·병행·시험·관찰만·보류)을 한 칸씩 옮긴다.</p>
+  <div class="diagram">
+    <div class="gauge">
+      <div class="g"><div class="gl">성격</div><div class="gv">장기 관찰 · 반복 시험 · 실행 확인</div></div>
+      <div class="g"><div class="gl">확신</div><div class="gv">약함 → 보통 → 강함 (↑→↓)</div></div>
+      <div class="g"><div class="gl">다시 볼 때</div><div class="gv">때가 됨 / 새 정보</div></div>
+    </div>
+    <div class="weights"><span>보류</span><span>관찰만</span><span class="on">시험</span><span>병행</span><span>주력</span></div>
+  </div>
+  <ul>
+    <li>가설의 <strong>성격</strong>에 따라 보는 리듬이 다르다 — 장기 관찰(포지셔닝처럼 천천히), 반복 시험(형식·주제처럼 여러 회차를 묶어서), 실행 확인(현장 공지처럼 "실제로 했나"가 먼저)</li>
+    <li>결정은 한 칸 이동이 기본값이다(시험→병행) — 큰 도약은 설계상 피한다. 폐기는 드물게, 확신이 계속 약해지고 비용이 클 때만</li>
+    <li>만드는 방식 가설의 비중은 에이전트가, <strong>방향 가설의 비중은 리더가</strong> 정한다(2절의 구분과 같다)</li>
+    <li>"지금 지킬 것"(톤·표기·다루지 않는 영역)은 가설이 아니다 — 시험하지 않는 정해진 것이므로 따로 둔다</li>
+  </ul>
+</section>
+
+<section>
+  <div class="part-label">그래서 얻는 것</div>
+  <h2><span class="num">7</span>디시전 루프는 좋은 팀을 만들고, 성과로 이어진다</h2>
+  <p>해결 방안(4~6절)이 실제로 돌면 먼저 무엇이 좋아지는가 — <strong>좋은 팀이 된다.</strong> "오래 함께 좋은 결정을 내리는 구조"가 자리잡았다는 것은 아래 네 조건이 지켜진다는 뜻이다. 하나라도 무너지면 지금 보이는 실패가 그대로 나온다.</p>
+  <table>
+    <tr><th>조건</th><th>뜻</th><th>무너지면</th></tr>
+    <tr><td><strong>지속성</strong></td><td>리더가 계속 관여한다</td><td>승인 대기가 쌓이고, 전략이 그대로 굳는다</td></tr>
+    <tr><td><strong>심리적 안정감</strong></td><td>편하게 "아니"라고 말하고, 먼저 말을 꺼낸다</td><td>묻지 않으면 말하지 않는다</td></tr>
+    <tr><td><strong>파트너십</strong></td><td>결정을 "우리 방향"으로 느낀다</td><td>납득하지 않은 방향은 오래 못 간다</td></tr>
+    <tr><td><strong>보정</strong></td><td>판단이 근거로 확인되거나 뒤집히며 나아진다</td><td>사이는 좋은데 성과는 없는 팀 — 친밀함만으로는 부족하다</td></tr>
+  </table>
+  <p>4~6절의 설계 장치 대부분(작은 질문, 설득하지 않기, 리더가 먼저 꺼낸 말 받아 적기, 결정이 콘텐츠로 보이게 하기)은 KPI를 올리기 위한 장치가 아니라 <strong>이 네 조건을 지키는 장치</strong>다.</p>
+  <h3>그러면 좋은 팀이 되는 것은 어떤 성과로 이어지는가</h3>
+  <p>희소 신호 환경에서는 성과를 한 번에 최적화할 수 없다 — KPI를 직접 겨냥하면 몇 달 동안 효과를 보일 수 없고, 보여도 무엇이 원인이었는지 가릴 수 없다(표본이 너무 작다). 대신 성과는 <strong>좋은 결정이 오래 쌓인 결과로</strong> 따라온다. 그래서 성과(KPI)는 직접 조작하는 손잡이가 아니라, 좋은 팀이 된 결과로 따라오는 "왜 하나"(궁극 목표)다.</p>
+  <div class="diagram">
+    <div class="chain">
+      <div class="chain-node one">건강한 디시전 루프<br><span style="font-weight:400;font-size:11px">해결 방안</span></div>
+      <div class="chain-arrow-wrap"><span class="lbl">①</span><span class="ar">→</span></div>
+      <div class="chain-node two">좋은 팀웍 형성<br><span style="font-weight:400;font-size:11px">지속·안정감·파트너십·보정</span></div>
+      <div class="chain-arrow-wrap"><span class="lbl">②</span><span class="ar">→</span></div>
+      <div class="chain-node three">전략적 성과<br><span style="font-weight:400;font-size:11px">예약·매출·유지(조직마다 다름)</span></div>
+    </div>
+    <div class="cap">①은 몇 주 안에 직접 확인 가능(리더가 먼저 꺼낸 말의 수, 거절 비율, 응답의 지속). ②는 신호가 희소해 기존 연구 + 장기 관찰로 개연성만 보인다. 이 개념이 지금 책임질 수 있는 범위는 ①이다.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">8</span>지금 이 개념이 서 있는 위치</h2>
+  <div class="status-box">
+    이 개념은 <strong>실증 전의 설계 제안</strong>이다. 핵심 주장("이 설계가 직관을 쓰고 보정한다")은 아직 한 번도 시험되지 않았다. 지금까지는 문제 상황의 진단("루프가 끊긴다")만 실제 관찰로 뒷받침되어 있다.
+  </div>
+  <p><strong>설계 자체의 약점도 하나 있다.</strong> 제안·선택지를 만드는 것은 에이전트다. 그래서 리더의 "그래"가 사람의 직관인지, 에이전트가 유도한 답인지 지금 설계만으로는 구분할 수 없다. 특히 "답이 없으면 기본값"은 무응답을 리더의 판단처럼 기록하게 만들 위험이 있다. 이 위험을 어떻게 줄이는지는 아직 답하지 못했다.</p>
+  <p>다음 단계로 제안된 방향: 조직(워크스페이스)마다 시차를 두고 이 루프를 적용해, 적용 전/후 또는 적용 집단/미적용 집단을 비교한다 — 결정 지연, 낡은 가설 수, 리더의 응답률 같은 <strong>과정 지표</strong>와, 조직마다 다른 <strong>결과 대리 지표</strong>(병원이면 지도 유입·전화 클릭 등), 리더 인터뷰("우리 방향이라 느꼈나")를 함께 본다.</p>
+  <blockquote>실제 적용을 어떻게 시스템(체이사이드)에 얹는지는 별도 문서(적용 설계)에서 다룬다 — 이 리포트는 개념까지만 다룬다. 지금까지 나온 미해결 비판은 비판적 검토 기록(준비 중)에 누적 중이다.</blockquote>
+</section>
+
+<footer>
+  관련 문서
+  <span class="pending">· 개념 정리(마크다운 원본) — 준비 중</span>
+  <span class="pending">· 원문·근거판(출처·이력 포함) — 준비 중</span>
+  <span class="pending">· 비판적 검토 기록 — 준비 중</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -23,12 +23,19 @@
     color:var(--sub);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;margin-bottom:18px;
   }
   h1{font-size:32px;margin:0 0 14px;letter-spacing:-.01em;line-height:1.3}
-  .lead{color:var(--sub);font-size:16px;margin:0 0 40px}
+  .lead{color:var(--sub);font-size:16px;margin:0 0 20px}
   .question{
     background:var(--ai-bg);border:1.5px solid var(--ai);border-radius:12px;
-    padding:20px 24px;font-size:16px;font-weight:700;color:var(--ai);margin-bottom:48px;
+    padding:20px 24px;font-size:16px;font-weight:700;color:var(--ai);margin-bottom:56px;
   }
-  .grid{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+
+  section{margin-bottom:56px}
+  .section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}
+  .section-head h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:0}
+  .section-head .n{font-size:12px;color:var(--line)}
+
+  /* 연구 구조 카드 */
+  .grid{display:flex;flex-wrap:wrap;gap:14px}
   .card{
     flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:18px 20px;
@@ -37,11 +44,49 @@
   .card .tag.core{color:var(--ai)}
   .card .title{font-size:14.5px;font-weight:700;margin-bottom:6px}
   .card .desc{font-size:13px;color:var(--sub);line-height:1.6}
+
+  /* 진행 상황 — 블로그 피드 */
+  .feed{display:flex;flex-direction:column}
+  .feed-item{
+    display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .feed-item:first-child{padding-top:0}
+  .feed-item:last-child{border-bottom:none}
+  .feed-item .date{flex:none;width:76px;font-size:12px;color:var(--sub);padding-top:2px}
+  .feed-item .body .title{font-size:14.5px;font-weight:700;margin-bottom:4px}
+  .feed-item .body .desc{font-size:13px;color:var(--sub);line-height:1.6}
+
+  /* 멤버 */
+  .members{display:flex;flex-wrap:wrap;gap:14px}
+  .member{
+    flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .member .avatar{
+    flex:none;width:40px;height:40px;border-radius:50%;background:var(--ai-bg);color:var(--ai);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  }
+  .member .name{font-size:14.5px;font-weight:700;margin-bottom:3px}
+  .member .role{font-size:12px;color:var(--ai);font-weight:600;margin-bottom:6px}
+  .member .desc{font-size:13px;color:var(--sub);line-height:1.6}
+
   .notice{
     border:1px dashed var(--line);border-radius:10px;padding:16px 20px;
     font-size:13px;color:var(--sub);text-align:center;
   }
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+
+  .doc-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .doc-card{
+    position:relative;flex:1 1 150px;max-width:220px;
+    background:var(--card);border:1.5px solid var(--line);border-radius:10px;
+    padding:12px 28px 12px 15px;text-decoration:none;display:block;
+  }
+  .doc-card:hover{border-color:var(--ai)}
+  .doc-card .dc-role{font-size:10px;font-weight:700;color:var(--ai);text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+  .doc-card .dc-title{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3}
+  .doc-card .dc-go{position:absolute;top:11px;right:12px;font-size:12px;color:var(--sub)}
+  .doc-card:hover .dc-go{color:var(--ai)}
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -49,34 +94,107 @@
 
   <span class="eyebrow">인간·AI 인지 연구팀</span>
   <h1>사람과 AI가 오래 함께,<br>좋은 결정을 내리는 구조는 무엇인가?</h1>
-  <p class="lead">신호·정보·목적·책임이 데이터로 존재하지 않는 환경에서, 사람과 AI가 협업하는 구조를 연구합니다.</p>
+  <p class="lead">신호·정보·목적·책임이 데이터로 존재하지 않는 복합적 환경 — 기업 경영·조직 관리·전문 서비스업 전반에서, 사람과 AI가 협업하는 구조를 연구합니다. 특정 조직·업종에 매이지 않는 독립 연구 모임입니다.</p>
 
   <div class="question">핵심 질문 — 이 연구 전체가 답을 찾아가는 하나의 질문입니다.</div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="tag core">큰 그림</div>
-      <div class="title">디시전 루프</div>
-      <div class="desc">리더의 지침 → 가설 → 실행 → 근거 → 대안 제시 → 결정. 이 순환을 중심에 놓고 나머지 연구가 각자의 문제를 풀어간다.</div>
+  <section>
+    <div class="section-head"><h2>연구 구조</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="tag core">큰 그림</div>
+        <div class="title">디시전 루프</div>
+        <div class="desc">리더의 지침 → 가설 → 실행 → 근거 → 대안 제시 → 결정. 이 순환을 중심에 놓고 나머지 연구가 각자의 문제를 풀어간다.</div>
+      </div>
+      <div class="card">
+        <div class="title">인지 한계 분석</div>
+        <div class="desc">사람·AI 둘 다 인지적 한계가 있어 장기적 코웍을 유지하기 어렵다.</div>
+      </div>
+      <div class="card">
+        <div class="title">의식의 전환 장치</div>
+        <div class="desc">대안 제시 단계에서 AI의 인지 범위가 사람 지침에 편향되어 좁아진다.</div>
+      </div>
+      <div class="card">
+        <div class="title">코웍 관찰·평가</div>
+        <div class="desc">루프가 지금 잘 돌고 있는지, 정합성·마찰도 지표로 잰다.</div>
+      </div>
     </div>
-    <div class="card">
-      <div class="title">인지 한계 분석</div>
-      <div class="desc">사람·AI 둘 다 인지적 한계가 있어 장기적 코웍을 유지하기 어렵다.</div>
-    </div>
-    <div class="card">
-      <div class="title">의식의 전환 장치</div>
-      <div class="desc">대안 제시 단계에서 AI의 인지 범위가 사람 지침에 편향되어 좁아진다.</div>
-    </div>
-    <div class="card">
-      <div class="title">코웍 관찰·평가</div>
-      <div class="desc">루프가 지금 잘 돌고 있는지, 정합성·마찰도 지표로 잰다.</div>
-    </div>
-  </div>
+  </section>
 
-  <div class="notice">연구 문서는 준비 중입니다 — 곧 이 자리에 연결됩니다.</div>
+  <section>
+    <div class="section-head"><h2>연구 문서</h2></div>
+    <div class="doc-grid">
+      <a class="doc-card" href="roadmap.html"><span class="dc-go">↗</span><div class="dc-role">큰 그림</div><div class="dc-title">로드맵</div></a>
+      <a class="doc-card" href="decision-loop-report.html"><span class="dc-go">↗</span><div class="dc-role">전체 풀이</div><div class="dc-title">디시전 루프 개념 리포트</div></a>
+    </div>
+    <div class="notice" style="margin-top:14px">나머지 연구 문서(개념 정리·OKR 제안·평가 방법 등)는 준비 중입니다 — 곧 이 자리에 연결됩니다.</div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>진행 상황</h2></div>
+    <div class="feed">
+      <div class="feed-item">
+        <div class="date">11.30</div>
+        <div class="body">
+          <div class="title">연구 사이트 개편</div>
+          <div class="desc">mdBook 기반 파이프라인을 걷어내고, 순수 HTML로 직접 운영하는 방식으로 전환했습니다.</div>
+        </div>
+      </div>
+      <div class="feed-item">
+        <div class="date">11.29</div>
+        <div class="body">
+          <div class="title">OKR 기반 Human-AI 디시전 루프 — 개념 제안</div>
+          <div class="desc">디시전 루프의 "목적"을 OKR의 O로, "가설"을 KR로 대응시킨 새 패러다임을 정리했습니다.</div>
+        </div>
+      </div>
+      <div class="feed-item">
+        <div class="date">11.29</div>
+        <div class="body">
+          <div class="title">AI-사람 간 협업 건강도 평가 방법</div>
+          <div class="desc">개인(심리) 영역과 협업 영역, 2×2 구조로 정합성·마찰도를 재는 평가 틀 초안을 만들었습니다.</div>
+        </div>
+      </div>
+      <div class="feed-item">
+        <div class="date">11.29</div>
+        <div class="body">
+          <div class="title"><a href="roadmap.html" style="color:inherit;text-decoration:none">Human-AI 협업 루프 연구 — 로드맵 정리</a></div>
+          <div class="desc">디시전 루프를 중심에 놓고, 나머지 연구를 "문제 → 풀이"로 세부화하는 구조로 다시 그렸습니다.</div>
+        </div>
+      </div>
+      <div class="feed-item">
+        <div class="date">11.15</div>
+        <div class="body">
+          <div class="title">Human-AI 디시전 루프 — 개념 정리 시작</div>
+          <div class="desc">"전략을 가설로 본다"는 핵심 아이디어에서 출발해, 근거·출처를 포함한 원문을 작성했습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>멤버</h2></div>
+    <div class="members">
+      <div class="member">
+        <div class="avatar">이</div>
+        <div>
+          <div class="name">이종옥 (Grayson)</div>
+          <div class="role">리서치 매니저 · 관리자</div>
+          <div class="desc">AI 에이전트 개발·연구 및 체이사이드 시스템 개선 리서치의 방향을 정하고 이끕니다.</div>
+        </div>
+      </div>
+      <div class="member">
+        <div class="avatar">최</div>
+        <div>
+          <div class="name">최미령</div>
+          <div class="role">연구원</div>
+          <div class="desc">생성형 전략 의사결정 컨조인트 프레임워크 — LLM/VLM 기반 선택지 생성 방법론을 제안했습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    인간·AI 인지 연구팀 · 목업
+    인간·AI 인지 연구팀
   </footer>
 
 </div>
