@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인간·AI 인지 연구팀</title>
+<style>
+  :root{
+    --ink:#1c1f26; --sub:#5b6472; --line:#d9dee5; --bg:#f7f8fa; --card:#ffffff;
+    --ai:#3b6fd4; --ai-bg:#eaf0fd;
+    --good:#2f9e63; --good-bg:#e8f6ee;
+    --human:#d4682f; --human-bg:#fdefe6;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:64px 24px 100px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.7; font-size:15.5px;
+  }
+  .wrap{max-width:720px;margin:0 auto}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    color:var(--sub);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{font-size:32px;margin:0 0 14px;letter-spacing:-.01em;line-height:1.3}
+  .lead{color:var(--sub);font-size:16px;margin:0 0 40px}
+  .question{
+    background:var(--ai-bg);border:1.5px solid var(--ai);border-radius:12px;
+    padding:20px 24px;font-size:16px;font-weight:700;color:var(--ai);margin-bottom:48px;
+  }
+  .grid{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+  .card{
+    flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;
+  }
+  .card .tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--sub);text-transform:uppercase;margin-bottom:8px}
+  .card .tag.core{color:var(--ai)}
+  .card .title{font-size:14.5px;font-weight:700;margin-bottom:6px}
+  .card .desc{font-size:13px;color:var(--sub);line-height:1.6}
+  .notice{
+    border:1px dashed var(--line);border-radius:10px;padding:16px 20px;
+    font-size:13px;color:var(--sub);text-align:center;
+  }
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow">인간·AI 인지 연구팀</span>
+  <h1>사람과 AI가 오래 함께,<br>좋은 결정을 내리는 구조는 무엇인가?</h1>
+  <p class="lead">신호·정보·목적·책임이 데이터로 존재하지 않는 환경에서, 사람과 AI가 협업하는 구조를 연구합니다.</p>
+
+  <div class="question">핵심 질문 — 이 연구 전체가 답을 찾아가는 하나의 질문입니다.</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tag core">큰 그림</div>
+      <div class="title">디시전 루프</div>
+      <div class="desc">리더의 지침 → 가설 → 실행 → 근거 → 대안 제시 → 결정. 이 순환을 중심에 놓고 나머지 연구가 각자의 문제를 풀어간다.</div>
+    </div>
+    <div class="card">
+      <div class="title">인지 한계 분석</div>
+      <div class="desc">사람·AI 둘 다 인지적 한계가 있어 장기적 코웍을 유지하기 어렵다.</div>
+    </div>
+    <div class="card">
+      <div class="title">의식의 전환 장치</div>
+      <div class="desc">대안 제시 단계에서 AI의 인지 범위가 사람 지침에 편향되어 좁아진다.</div>
+    </div>
+    <div class="card">
+      <div class="title">코웍 관찰·평가</div>
+      <div class="desc">루프가 지금 잘 돌고 있는지, 정합성·마찰도 지표로 잰다.</div>
+    </div>
+  </div>
+
+  <div class="notice">연구 문서는 준비 중입니다 — 곧 이 자리에 연결됩니다.</div>
+
+  <footer>
+    인간·AI 인지 연구팀 · 목업
+  </footer>
+
+</div>
+</body>
+</html>
