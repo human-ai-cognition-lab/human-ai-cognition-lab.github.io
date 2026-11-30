@@ -1,17 +1,48 @@
-# human-ai-cognition-lab.github.io
+# webpages/ — 인간·AI 인지 연구팀 사이트 관리 문서
 
-Human-AI Cognition Lab의 공개 연구 사이트를 GitHub Pages에 배포하기 위한 껍데기 레포입니다. 이 레포에는 콘텐츠나 빌드 코드가 없습니다 — CI가 [research-book](https://github.com/human-ai-cognition-lab/research-book)을 체크아웃해서 [mdBook](https://rust-lang.github.io/mdBook/)으로 직접 빌드하고 배포합니다.
+> 🔴 이 폴더가 그대로 `human-ai-cognition-lab.github.io`에 배포된다. 사람이 보는 실제 사이트다.
+> 이 파일 자체는 페이지가 아니라 **유지보수 기록**이다 — 다음에 수정할 사람(AI든 사람이든)이 "이 페이지가 왜 이렇게 생겼는지" 알 수 있게 하는 용도.
 
-글 작성/수정은 항상 `research-book`에서 합니다. 이 레포는 건드릴 일이 거의 없습니다.
+## 원칙
 
-## 로컬 미리보기
+- **DB 문서(chairside-doc)가 정본, 여기는 배포용 사본이다.** 내용을 바꾸려면 원칙적으로 정본을 먼저 고치고, 그 내용을 이 폴더의 해당 HTML에 옮겨 적는다.
+- 배포는 `./scripts/deploy-research-site.sh "커밋 메시지"` 하나로 한다 — `files/webpages/` 전체를 `human-ai-cognition-lab.github.io` 저장소로 push한다.
+- 페이지 간 링크는 **상대경로**(`roadmap.html` 등)로 쓴다. `chairside-doc://` 주소는 이 사이트 방문자에게는 열리지 않는다.
+- 아직 웹에 안 올라간 문서를 참조해야 할 때는 `<a>` 대신 `<div class="doc-card pending">` + "준비 중" 표시로 둔다(클릭 안 되는 상태를 솔직하게 보여준다). 실제로 올리게 되면 `<a href="파일명.html">`로 바꾼다.
 
-이 레포가 아니라 `research-book`에서 `mdbook serve`를 실행하세요.
+## 페이지별 기록
 
-## 배포
+### `index.html`
+- **참조한 정본**: 없음 — 홈페이지 전용으로 직접 작성(블로그 홈 형식). md 정본이 따로 없다.
+- **의도**: 연구 취지·진행 상황(블로그 피드)·멤버·연구 문서 목록을 보여주는 랜딩 페이지.
+- **구성**: 연구 구조(4카드) → 연구 문서(doc-grid) → 진행 상황(날짜별 피드) → 멤버
+- **주의**: 멤버·피드 항목은 수작업으로 관리한다(자동 생성 아님) — 새 멤버·새 소식이 생기면 직접 추가.
 
-`research-book`의 `main` 브랜치에 push되면 → repository_dispatch로 이 레포의 `.github/workflows/deploy.yml`이 트리거되어, `research-book`을 체크아웃하고 `mdbook build` 후 GitHub Pages에 배포합니다. 이 레포 자체에 push하거나 수동 실행(`workflow_dispatch`)해도 재배포됩니다.
+### `roadmap.html`
+- **참조한 정본**: [Human-AI 협업 루프 연구 — 로드맵](chairside-doc://VcQSRlZjILIj) (md)
+- **의도**: 로드맵 정본의 웹 배포본. 전체 구조는 정본과 같다.
+- **정본과 다른 점**: `chairside-doc://` 링크 중 `decision-loop-report.html`로 같이 배포된 문서는 상대경로로 바꿨고, 아직 웹에 없는 문서(개념 정리·원문근거판·비판적검토·연구계획서·컨조인트비판·OKR제안·평가방법)는 `pending` 카드로 바꿨다.
+- **업데이트 방법**: 정본을 고친 뒤, 바뀐 부분만 이 파일에 수동으로 반영 → 아래 "다음에 올릴 문서" 중 하나가 새로 배포되면 해당 `pending` 카드를 `<a href="...">`로 바꾼다.
 
-### 최초 1회 수동 설정 필요
+### `decision-loop-report.html`
+- **참조한 정본**: [Human-AI 디시전 루프 — 개념 정리](chairside-doc://VcKvoBHlnb5K) (md) — ⚠️ 완전히 같은 내용은 아니다. 이 리포트는 개념 정리를 전체 문단·다이어그램으로 풀어쓴 확장판이라, 정본을 고쳐도 이 파일에 자동 반영되지 않는다. 정본을 크게 고치면 이 리포트도 같이 검토해야 한다.
+- **의도**: 디시전 루프 개념을 처음 보는 사람도 읽을 수 있게 풀어쓴 전체 리포트.
+- **정본과 다른 점**: 헤더·블록쿼트·푸터의 `chairside-doc://` 링크(원문·근거판·개념 정리·비판적 검토)는 아직 웹에 없어 전부 "준비 중" 텍스트로 바꿨다.
 
-`research-book` → 이 레포로의 즉시 트리거(repository_dispatch)를 위해, `research-book` 레포에 이 레포에 대한 dispatch 권한을 가진 Personal Access Token을 `SITE_DISPATCH_TOKEN`이라는 이름의 secret으로 등록해야 합니다. (fine-grained PAT: 이 레포에 대한 Contents 읽기/쓰기 권한, 또는 classic PAT: `repo` scope)
+## 다음에 올릴 문서 (md 정본은 있는데 아직 웹에 없음)
+
+- [개념 정리](chairside-doc://VcKvoBHlnb5K) — `decision-loop-report.html`이 이미 그 확장판이라, 그대로 올릴지 생략할지 결정 필요
+- [원문·근거판](chairside-doc://VcKt4IOcWXF7)
+- [비판적 검토 기록](chairside-doc://VcKylATLHt1z)
+- [연구계획서(생성형 컨조인트)](chairside-doc://VcLysQQf88Zc)
+- [생성형 컨조인트 비판적 검토](chairside-doc://VcM1LpxpgC7W)
+- [OKR 기반 개념 제안](chairside-doc://VcMxA5Wd50WW)
+- [AI-사람 간 협업 건강도 평가 방법](chairside-doc://VcLs1XXyd8bt)
+
+올릴 때마다: ① 위 목록에서 지운다 ② `roadmap.html`의 해당 `pending` 카드를 실제 링크로 바꾼다 ③ `index.html` "연구 문서" 섹션에도 추가할지 판단한다.
+
+## 배포 인프라
+
+- 배포 스크립트: `scripts/deploy-research-site.sh` (워크스페이스 루트, `files/` 밖이라 배포 안 됨)
+- GitHub 토큰: `.claude/settings.local.json`의 `CHAIRSIDE_GITHUB_DEPLOY_TOKEN` (fine-grained PAT, `human-ai-cognition-lab.github.io` 저장소 한정)
+- 배포 대상: `https://github.com/human-ai-cognition-lab/human-ai-cognition-lab.github.io` — Pages Source는 "Deploy from a branch"(main, root). 예전 mdBook+Actions 파이프라인(research-book repo)은 2026-11-30에 걷어냈다.
