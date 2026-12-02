@@ -12,6 +12,16 @@
 - 페이지 간 링크는 **상대경로**(`blogs/roadmap.html` 등)로 쓴다. `chairside-doc://` 주소는 이 사이트 방문자에게는 열리지 않는다.
 - 아직 웹에 안 올라간 문서를 참조해야 할 때는 `<a>` 대신 `<div class="doc-card pending">` + "준비 중" 표시로 둔다(클릭 안 되는 상태를 솔직하게 보여준다). 실제로 올리게 되면 `<a href="파일명.html">`로 바꾼다.
 - 🔴 **`blogs/index.json`이 목록 메타데이터(제목·설명·날짜·상태·축·정본 링크)의 정본이다.** `index.html`의 "연구 활동"·"활동 사항" 카드는 이 파일 내용을 손으로 옮겨 적은 것이다 — 빌드 스크립트는 없다. 새 글을 올리거나 상태가 바뀌면 **먼저 `index.json`을 고치고**, 그다음 `index.html`을 맞춘다. 이 README의 "페이지별 기록"은 각 페이지의 "왜·어떻게"(의도·정본과의 차이)를 설명하는 자리고, "무엇이 목록에 있나"는 `index.json`을 본다.
+- 🔴 **md 정본을 그대로(별 가공 없이) HTML로 옮길 때는 `scripts/md-to-blog.mjs`를 쓴다.** 수식(LaTeX)이 섞인 연구계획서류 문서를 올릴 때 생긴 자체 변환기다 — 아래 "변환 도구" 참고.
+
+## 변환 도구 — `scripts/md-to-blog.mjs`
+
+- 위치: 워크스페이스 루트 `scripts/md-to-blog.mjs` (`files/` 밖이라 배포되지 않는다 — 배포 스크립트와 같은 자리).
+- 외부 패키지 설치 없이 Node 표준 기능만으로 짠 자체 변환기다. 이 연구팀 문서들이 실제로 쓰는 마크다운 범위(`#`/`##`/`###`, `-` 목록, 표, `>` 인용, 굵게/기울임, 링크, 펜스 코드블록, LaTeX `$$...$$`/`$...$`)만 처리한다 — CommonMark 전체를 구현하지 않는다.
+- 수식은 변환하지 않고 그대로 보존해 둔다. 대신 출력 HTML `<head>`에 KaTeX를 CDN `<script>`로 불러오는 태그를 넣어서, **방문자의 브라우저가 페이지를 열 때** 수식을 그려준다 — 이쪽은 설치가 필요 없다(일반 웹사이트가 구글 폰트를 CDN으로 불러오는 것과 같은 방식).
+- 사용법: `node scripts/md-to-blog.mjs <입력.md> <출력.html> --eyebrow "..." --back "../index.html" --meta "정리: 날짜" --lookup '{"문서id":"상대경로.html"}'`
+  - `--lookup`: 본문 속 `chairside-doc://` 링크를 만났을 때, id→상대경로 매핑이 있으면 `<a>`로 바꾸고 없으면 "· 준비 중" 비활성 표시로 바꾼다.
+- 출력은 그 자체로 끝이 아니라 **초안**이다 — 생성 후 반드시 눈으로 훑어보고(표·수식·링크가 맞게 짜였는지), 필요하면 `blogs/*.html`에 수동으로 다듬어 넣는다.
 
 ## 페이지별 기록
 
@@ -38,14 +48,21 @@
 - **의도**: 디시전 루프 개념을 처음 보는 사람도 읽을 수 있게 풀어쓴 전체 리포트.
 - **정본과 다른 점**: 헤더·블록쿼트·푸터의 `chairside-doc://` 링크(원문·근거판·개념 정리·비판적 검토)는 아직 웹에 없어 전부 "준비 중" 텍스트로 바꿨다.
 
+### `blogs/generative-conjoint-framework.html` (2026-12-02)
+- **참조한 정본**: [LLM/VLM 기반 비정형 선택지 생성과 표현 학습 결합형 생성형 전략 의사결정 컨조인트 분석 프레임워크 개발 (연구계획서)](chairside-doc://VcLysQQf88Zc) (md, 최미령 연구원 작성)
+- **의도**: 수식(LaTeX)이 많이 섞인 연구계획서를 "특별한 가공 없이" 웹에 올리는 첫 사례. 이때 만든 `scripts/md-to-blog.mjs`(위 "변환 도구" 참고)로 변환했다.
+- **정본과 다른 점**: 본문 속 `chairside-doc://` 링크(로드맵)는 `roadmap.html`로 바꿨다. 그 외 구조·표·수식은 정본과 동일 — 수식은 변환하지 않고 그대로 두고, KaTeX(CDN)가 브라우저에서 렌더링하게 했다.
+- **주의**: 변환기가 만든 결과를 눈으로 훑어본 뒤 그대로 썼다 — 표·목록·수식 블록 등 이 문서가 쓰는 마크다운 범위 안에서는 수작업 없이 깨끗하게 변환됐다. 더 복잡한 문법(중첩 목록, 인라인 코드 등)이 섞인 문서는 변환 후 직접 확인이 더 필요할 수 있다.
+
 ## 다음에 올릴 문서
 
 `blogs/index.json`의 `posts` 배열에서 `"status": "pending"` 또는 `"draft"`인 항목이 아직 안 올라간 문서다 — 여기 따로 다시 적지 않는다(두 곳에 적으면 한쪽이 낡는다). `note` 필드에 올릴 때 주의할 점(겹치는 문서 등)이 적혀 있다.
 
-올릴 때마다: ① 새 파일을 `blogs/`에 만든다 ② `index.json`에서 해당 항목의 `status`를 `"published"`로, `path`를 실제 경로로 채운다 ③ `index.html`의 해당 `pending` 카드를 실제 링크(`blogs/파일명.html`)로 바꾼다.
+올릴 때마다: ① 새 파일을 `blogs/`에 만든다(필요하면 `scripts/md-to-blog.mjs`로 초안을 뽑은 뒤 다듬는다) ② `index.json`에서 해당 항목의 `status`를 `"published"`로, `path`를 실제 경로로 채운다 ③ `index.html`의 해당 `pending` 카드를 실제 링크(`blogs/파일명.html`)로 바꾼다.
 
 ## 배포 인프라
 
 - 배포 스크립트: `scripts/deploy-research-site.sh` (워크스페이스 루트, `files/` 밖이라 배포 안 됨)
+- 변환 스크립트: `scripts/md-to-blog.mjs` (워크스페이스 루트, 위와 같은 이유로 배포 안 됨)
 - GitHub 토큰: `.claude/settings.local.json`의 `CHAIRSIDE_GITHUB_DEPLOY_TOKEN` (fine-grained PAT, `human-ai-cognition-lab.github.io` 저장소 한정)
 - 배포 대상: `https://github.com/human-ai-cognition-lab/human-ai-cognition-lab.github.io` — Pages Source는 "Deploy from a branch"(main, root). 예전 mdBook+Actions 파이프라인(research-book repo)은 2026-11-30에 걷어냈다.

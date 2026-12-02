@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>LLM/VLM 기반 비정형 선택지 생성과 표현 학습 결합형 생성형 전략 의사결정 컨조인트 분석 프레임워크 개발 (연구계획서)</title>
+<link rel="stylesheet" href="blog.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  .wrap{max-width:760px;margin:0 auto}
+  header{margin-bottom:48px}
+  header .meta{color:var(--sub);font-size:13px}
+  section{margin:44px 0}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 10px}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.55}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .math-block{overflow-x:auto;margin:18px 0}
+  .doc-ref.pending{color:var(--line);border-bottom:1px dashed var(--line)}
+  footer .pending{color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back-nav" href="../index.html">← 홈으로</a>
+
+<header>
+  <span class="eyebrow">인간·AI 인지 연구팀 · 연구계획서</span>
+  <h1>LLM/VLM 기반 비정형 선택지 생성과 표현 학습 결합형 생성형 전략 의사결정 컨조인트 분석 프레임워크 개발 (연구계획서)</h1>
+  <div class="meta">정리: 2026-11-29</div>
+</header>
+
+<blockquote><p>최미령 연구원이 제시한 아이디어 — <a href="roadmap.html">Human-AI 협업 루프 연구 로드맵</a>의 디시전 축 "의식(인식)의 전환 장치"(AI가 포커싱된 영역에서 벗어나기 어려워 전체 보기를 못 하는 문제)에 대한 <strong>구체적 방법론 후보</strong>.</p>
+<p>작성: 최미령 연구원 · 정리: 2026-11-29</p></blockquote>
+<section>
+<h2>1. 연구 요약 (Executive Abstract)</h2>
+<p>본 연구는 전통적 컨조인트 분석(Choice-based Conjoint Analysis) 및 이산 선택 모델(Discrete Choice Models, DCM)이 지닌 단순 선형성 가정과 정형 속성 공간의 제약을 극복하고, 생성형 대형 언어 모델(LLM)과 비전-언어 모델(VLM)을 표현 학습(Representation Learning) 및 이중 신경망(Dual-Neural Architecture) 기반 이산 선택 이론과 결합한 <strong>"생성형 전략 의사결정 컨조인트 프레임워크(Generative Strategic Choice &amp; Conjoint Framework)"</strong>를 개발하는 것을 최종 목적으로 한다.</p>
+<p>기존 선행연구인 TasteNet-MNL은 인공신경망을 통해 개인의 인구통계학적 특성에 따른 취향 이질성(Taste Heterogeneity)을 파라미터화하고 부호 제약 조건을 부과하여 경제학적 해석 가능성을 보존했으나, 대안의 속성 자체는 선형/파라메트릭 형태에 국한되었다. 반면 ConjointNet은 준지도 오토인코더(SSL Autoencoder)와 잔여 신경망(ResNet) 아키텍처를 도입하여 속성 간 비선형 상호작용을 사전 특성 공학(Hand-crafted feature engineering) 없이 자동 학습했으나, 정형화된 범주형 속성 표에 갇혀 '디자인의 세련됨', '문맥적 안락함'과 같은 비정형 암묵적 속성(Implicit Style Features)을 처리하지 못하며 선택지 자체를 능동적으로 창출하지 못했다.</p>
+<p>본 연구는 전략적 의사결정을 지원하기 위해 LLM/VLM을 선택지 능동 생성기(Choice Set Generator) 및 암묵적 표현 사전처리기(Implicit Feature Extractor)로 결합한다. 이를 통해 (1) 비정형 멀티모달 선택지 생성, (2) VLM 및 오토인코더 기반 암묵적 속성 임베딩 추출, (3) TasteNet-ConjointNet 이중 신경망 기반 비선형 효용 추정, (4) XAI 기반 한계 지불의사금액(WTP) 역산 및 전략적 피드백 최적화 루프로 이어지는 선순환 시스템을 구축한다.</p>
+<p>본 연구는 차세대 신제품 기획, 신규 서비스 요금제 설계, 조직의 다중 목표 수립(OKR/KPI)에 이르기까지 시장과 이해관계자의 선호도를 정밀히 추정하고 최적의 전략적 대안을 자동 탐색하는 통합적 의사결정 체계를 완성한다.</p>
+</section>
+<section>
+<h2>2. 컨조인트 분석의 기본 원리 및 선행연구 한계</h2>
+<h3>2.1 컨조인트 분석의 기본 개념 및 무작위 효용 극대화 이론</h3>
+<p>제품 기획, 마케팅 전략, 공공 정책 수립에 널리 활용되는 <strong>선택 기반 컨조인트 분석(Choice-based Conjoint Analysis, CBC)</strong>은 다항 로짓(Multinomial Logit, MNL) 모델에 기반한 대표적인 마이크로 데이터 분석 기법이다. 컨조인트 분석은 무작위 효용 극대화(Random Utility Maximization, RUM) 이론을 바탕으로 작동하며, 의사결정자 <span class="math-inline">$n$</span>이 대안 집합 <span class="math-inline">$C_n$</span> 내의 대안 <span class="math-inline">$i$</span>로부터 얻는 전체 효용 <span class="math-inline">$U_{ni}$</span>를 관측 가능한 체계적 효용(Systematic Utility) <span class="math-inline">$V_{ni}$</span>와 관측 불가능한 무작위 오차항 <span class="math-inline">$\epsilon_{ni}$</span>의 합으로 분해한다.</p>
+<div class="math-block">$$U_{ni} = V_{ni} + \epsilon_{ni}$$</div>
+<p>전통적인 이산 선택 모델에서 체계적 효용 <span class="math-inline">$V_{ni}$</span>는 속성 벡터 <span class="math-inline">$x_{in} = [x_{in1}, x_{in2}, \dots, x_{inM}]^T$</span>와 파라미터 벡터 <span class="math-inline">$\beta = [\beta_1, \beta_2, \dots, \beta_M]^T$</span>의 선형 결합(Linear Combination)으로 정의된다.</p>
+<div class="math-block">$$V_{ni} = \sum_{m=1}^M \beta_m x_{inm} = \beta^T x_{in}$$</div>
+<p>오차항 <span class="math-inline">$\epsilon_{ni}$</span>가 독립적이고 동일하게 i.i.d. Gumbel(Extreme Value Type I) 분포를 따른다고 가정할 때, 개인 <span class="math-inline">$n$</span>이 대안 <span class="math-inline">$i$</span>를 선택할 확률 <span class="math-inline">$P_{ni}$</span>는 다음과 같은 Softmax 형태의 로짓 공식을 따른다.</p>
+<div class="math-block">$$P_{ni} = \frac{\exp(V_{ni})}{\sum_{j \in C_n} \exp(V_{nj})}$$</div>
+<p>이를 통해 연구자는 개별 속성이 소비자의 선택에 미치는 한계 가치인 <strong>파트워스(Part-worth)</strong>를 추정하고, 속성 간 한계 대체율(Marginal Rate of Substitution)을 이용해 지불의사금액(WTP) 및 시간가치(VOT)를 산출한다.</p>
+<div class="math-block">$$\text{WTP}_m = -\frac{\beta_m}{\beta_{\text{price}}}$$</div>
+<h3>2.2 기존 이산 선택 모델 및 컨조인트 분석의 3가지 근본적 한계</h3>
+<ul>
+<li><strong>선형성 가정과 수동 특성 공학(Hand-crafted Feature Engineering)의 한계</strong> — 실제 소비자 의사결정에는 포화 효과, 문턱 효과, 비보상적 결정 규칙 등 복잡한 비선형 구조가 존재한다. 전통적 모델에서 속성 간 상호작용(Feature Interaction)을 반영하려면 연구자가 수식 형태를 손으로 직접 교차항(Interaction term)으로 추가해야 하며, 수식 오지정(Misspecification) 시 극심한 파라미터 추정 편향이 발생한다.</li>
+<li><strong>정형 범주형/숫자형 속성 공간의 제약</strong> — 기존 컨조인트 분석은 가격, 용량, 연비 등 연구자가 사전에 정의한 정형 속성 표에 국한된다. 소비자의 실질적 구매를 좌우하는 "디자인의 세련됨", "브랜드 감성", "문맥적 안락함"과 같은 비정형 암묵적 속성(Implicit Style Features)을 정량적 수치로 포착할 수 없다.</li>
+<li><strong>능동적 대안 생성 및 전략 수립 능력의 부재</strong> — 기존 컨조인트 분석은 사전에 고정된 카드 조합 내에서 소비자의 평가만을 수동적으로 측정한다. 한정된 자원 속에서 시장 점유율이나 조직 효용을 극대화하는 새로운 전략적 선택지(Choice Sets) 자체를 능동적으로 창출하고 수렴시키는 기능이 부재하다.</li>
+</ul>
+<h3>2.3 TasteNet-MNL과 ConjointNet의 구조 비교 및 연구 격차 (Research Gap)</h3>
+<p>최근 딥러닝을 결합한 두 가지 주요 연구인 TasteNet-MNL과 ConjointNet은 각각 서로 다른 측면에서 한계를 극복하려 시도했다.</p>
+<ul>
+<li><strong>TasteNet-MNL (Neural-embedded Discrete Choice Model)</strong> — 개인의 인구통계 특성 벡터 <span class="math-inline">$z_n$</span>을 입력받아 개인별 취향 계수 <span class="math-inline">$\beta_n^{TN} = \text{TasteNet}(z_n; w)$</span>를 학습하는 다층 신경망(MLP)을 MNL 구조에 내장시켰다. 파라미터 변환 함수 <span class="math-inline">$T(\cdot)$</span>를 통해 비용 계수 등에 <span class="math-inline">$-\exp(\cdot)$</span> 부호 제약을 부여함으로써 통계적 해석 가능성을 보존했으나, 속성 <span class="math-inline">$x$</span> 자체는 기존의 선형 구조를 유지하여 속성 간 비선형 잔여 상호작용 포착에는 한계가 있었다.</li>
+<li><strong>ConjointNet (Representation Learning for Conjoint Analysis)</strong> — 오토인코더 기반 준지도 학습(SSL)과 잔여 신경망(ResNet) 아키텍처 <span class="math-inline">$H(x) = U(x) + f(x)$</span>를 통해 수동 특성 설계 없이 속성 간 비선형 상호작용 <span class="math-inline">$f(x)$</span>를 자동 학습했다. 그러나 입력 데이터가 정형 범주형 벡터에 국한되어 비정형 암묵적 속성을 다루지 못하며, 잔여 성분 <span class="math-inline">$f(x)$</span>가 블랙박스로 남아 경제학적 WTP 지표로 분해하는 시각화 및 해석 프레임워크가 부재했다.</li>
+</ul>
+<p><strong>TasteNet vs ConjointNet 아키텍처 비교</strong></p>
+<table>
+<tr><th>비교 항목</th><th>TasteNet-MNL (Han et al., 2020)</th><th>ConjointNet (Zhang et al., 2025)</th><th>본 제안 연구 (Generative Dual-Conjoint)</th></tr>
+<tr><td>주요 학습 대상</td><td>개인 특성에 따른 취향 이질성 <span class="math-inline">$\beta(z_n)$</span></td><td>원시 속성 간 비선형 상호작용 <span class="math-inline">$f(x)$</span></td><td>취향 이질성 + 비선형 상호작용 + 암묵적 속성</td></tr>
+<tr><td>선택지 공간</td><td>연구자 고정 정형 카드</td><td>연구자 고정 정형 카드</td><td>LLM/VLM 기반 능동적 비정형 선택지 자동 생성</td></tr>
+<tr><td>속성 데이터 범주</td><td>정형 (Categorical/Numeric)</td><td>정형 (One-hot Encoded Vector)</td><td>정형 + 비정형 암묵적 속성 (이미지, 텍스트)</td></tr>
+<tr><td>네트워크 구조</td><td>TasteNet (MLP) + MNL 융합</td><td>SSL Autoencoder + ResNet (<span class="math-inline">$U+f$</span>)</td><td>VLM + SSL Autoencoder + TasteNet + ResNet</td></tr>
+<tr><td>해석 및 제약 조건</td><td>부호 제약 활성화 함수 (<span class="math-inline">$-\exp$</span>)</td><td>선형 파트워스만 제공 (잔여층 블랙박스)</td><td>부호 제약 + XAI(SHAP/IG) 기반 WTP 역산</td></tr>
+<tr><td>전략적 피드백</td><td>없음</td><td>없음</td><td>Conjoint Engine 평가 → LLM 프롬프트 최적화</td></tr>
+</table>
+</section>
+<section>
+<h2>3. 연구 목표 및 핵심 연구 질문 (Research Questions)</h2>
+<h3>3.1 최종 연구 목표</h3>
+<p>본 연구의 최종 목표는 전략적 의사결정을 위한 선택지(Choice Sets) 자체를 능동적으로 창출할 수 있도록 LLM과 VLM을 사전 처리기로 결합하고, VLM 암묵적 속성 임베딩 추출, TasteNet-ConjointNet 이중 신경망 기반 비선형 효용 추정, XAI 기반 WTP 분해 및 전략적 피드백 최적화 루프가 완전히 통합된 <strong>"생성형 이중 컨조인트 프레임워크(Generative Dual-ConjointNet)"</strong>를 구축하고 실증하는 것이다.</p>
+<h3>3.2 핵심 연구 질문 (RQs)</h3>
+<ul>
+<li><strong>RQ1 (비정형 표현 학습의 효과성)</strong> — LLM/VLM이 비정형 대안(텍스트 설명 및 컨셉 이미지)으로부터 추출한 암묵적 속성 임베딩 <span class="math-inline">$e(x_{implicit})$</span>가 기존 정형 속성 <span class="math-inline">$x_{explicit}$</span>와 결합할 때, 선택 예측 정확도(ACC) 및 AUC를 기존 모델 대비 얼마나 향상시키는가?</li>
+<li><strong>RQ2 (이중 신경망의 경제학적 해석 가능성)</strong> — TasteNet의 취향 이질성 모듈과 ConjointNet의 ResNet 잔여 비선형 모듈을 통합한 수식 구조에서 부호 제약을 유지하면서, XAI 기법을 통해 정형/비정형 속성의 한계 지불의사금액(WTP)을 정밀하게 분해할 수 있는가?</li>
+<li><strong>RQ3 (전략적 피드백 루프의 수렴성)</strong> — Conjoint Engine의 선택 확률 및 시장 점유율 예측 수치를 보상 신호(Reward Signal)로 사용해 LLM 생성 프롬프트를 업데이트하는 강화학습 최적화 루프가 소비자 효용과 기업 목적을 극대화하는 최적 선택지 조합으로 수렴하는가?</li>
+<li><strong>RQ4 (도메인 범용 확장성)</strong> — 제안된 프레임워크가 차세대 신제품 기획, 서비스 구독 요금제 설계, 조직의 다중 목표 수립(OKR/KPI) 등 다양한 전략적 의사결정 도메인에 범용적으로 적용될 수 있는가?</li>
+</ul>
+</section>
+<section>
+<h2>4. 통합 생성형 컨조인트 프레임워크 — 4단계 아키텍처</h2>
+<p>전체 프레임워크는 (1) 선택지 생성기, (2) 암묵적 속성 추출기 및 오토인코더, (3) 이중 신경망 선택 엔진, (4) XAI 기반 WTP 분해 및 피드백 최적화의 4개 연계 모듈로 구성된다.</p>
+<pre><code>[1단계: LLM/VLM 선택지 생성] ──(텍스트/이미지 대안)──&gt; [2단계: VLM &amp; SSL Autoencoder]
+                                                              │ (암묵적 잠재 임베딩 e(x))
+                                                              ▼
+[4단계: 전략 최적화 피드백] &lt;──(선택확률 P_ni &amp; WTP)─── [3단계: Dual-Neural Engine]</code></pre>
+<h3>4.1 1단계: LLM/VLM 기반 선택지 자동 생성기 (Choice Set Generator)</h3>
+<p>전략 도메인(제품, 서비스, OKR)의 제약 조건 내에서 현실적이면서도 혁신적인 대안 집합 <span class="math-inline">$C_n = \{1, 2, \dots, J\}$</span>를 자동 생성한다.</p>
+<ul>
+<li><strong>도메인 제약 조건 주입 (Constrained Prompting)</strong> — 가격 한계, 기술적 가능 범위, 법적 규제 등을 JSON Schema 기반 체계적 프롬프트로 LLM에 부여한다.</li>
+<li><strong>멀티모달 대안 합성</strong> — LLM(GPT-4o/Claude)이 상세 기능 사양, 요금제 구성, 혜택 텍스트 설명 <span class="math-inline">$T_i$</span>를 생성하고, Diffusion/VLM 모델이 해당 사양에 어울리는 visual product design 이미지 <span class="math-inline">$I_i$</span>를 동시 합성한다.</li>
+<li><strong>제약 조건 검증기 (Feasibility Validator)</strong> — 규칙 기반(Rule-based) 필터링 모듈을 두어 비현실적이거나 모순된 대안을 Conjoint Engine 투입 전 1차 차단한다.</li>
+</ul>
+<h3>4.2 2단계: VLM 암묵적 속성 추출 및 오토인코더 사전학습 (Implicit Feature Extractor &amp; SSL Autoencoder)</h3>
+<p>비정형 선택지(이미지 <span class="math-inline">$I_i$</span>, 텍스트 <span class="math-inline">$T_i$</span>)로부터 암묵적 감성·스타일 속성을 추출하고 저차원 잠재 공간으로 압축한다.</p>
+<ul>
+<li><strong>VLM 듀얼 인코더 추출</strong> — CLIP/OpenCLIP 인코더를 통해 시각적 픽셀 표현 <span class="math-inline">$v_i = \text{Encoder}_{Vision}(I_i)$</span>와 텍스트 문맥 표현 <span class="math-inline">$t_i = \text{Encoder}_{Text}(T_i)$</span>를 추출하고, 대조 학습 공간에서 고차원 암묵적 속성 벡터를 합성한다.</li>
+</ul>
+<div class="math-block">$$e(x_{i, implicit}) = \text{Fusion}\Big(\text{VLM}_{Vision}(I_i), \text{VLM}_{Text}(T_i)\Big)$$</div>
+<ul>
+<li><strong>준지도 오토인코더 (SSL Autoencoder) 사전학습</strong> — 소비자의 선택 라벨이 없는 대규모 생성 선택지 데이터 <span class="math-inline">$X = [x_{explicit}, e(x_{implicit})]$</span>에 대해 3층 인코더-디코더 오토인코더를 구축하고, 재구성 손실 <span class="math-inline">$L_{recon} = \min \sum \|X - \tilde{X}\|^2$</span>을 최소화하여 노이즈가 제거된 저차원 병목 잠재 공간(Latent Space) <span class="math-inline">$h_i$</span>를 학습한다.</li>
+</ul>
+<h3>4.3 3단계: 이중 신경망 이산 선택 엔진 (Dual-Neural Conjoint Engine)</h3>
+<p>TasteNet과 ConjointNet의 수식을 단일 통합 체계적 효용 함수 <span class="math-inline">$H_{ni}(x_i, z_n)$</span>로 결합한다.</p>
+<p><strong>(1) 전체 체계적 효용 함수</strong></p>
+<div class="math-block">$$H_{ni}(x_i, z_n) = \mathbf{\beta}_n(z_n)^T \mathbf{x}_{i, \text{explicit}} + \mathcal{F}_{\text{ResNet}}\Big(e(\mathbf{x}_{i, \text{implicit}})\Big) + \mathbf{\beta}_{\text{base}}^T \mathbf{x}_{i, \text{explicit}}$$</div>
+<ul>
+<li><span class="math-inline">$z_n \in \mathbb{R}^K$</span>: 의사결정자 <span class="math-inline">$n$</span>의 인구통계학적/행동적 개인 특성 벡터</li>
+<li><span class="math-inline">$\mathbf{x}_{i, \text{explicit}} \in \mathbb{R}^M$</span>: 대안 <span class="math-inline">$i$</span>의 정형 속성 벡터</li>
+<li><span class="math-inline">$\mathbf{x}_{i, \text{implicit}}$</span>: 대안 <span class="math-inline">$i$</span>의 비정형 암묵적 속성 (이미지, 텍스트)</li>
+</ul>
+<p><strong>(2) TasteNet 순전파 및 경제학적 부호 제약 (Sign Constraints)</strong></p>
+<p>개인 특성 <span class="math-inline">$z_n$</span>을 입력받아 개인별 계수 <span class="math-inline">$\mathbf{\beta}_n(z_n)$</span>를 산출한다.</p>
+<div class="math-block">$$\mathbf{\tilde{\beta}}_n = \mathbf{W}^{(2)} \cdot \sigma\left(\mathbf{W}^{(1)} \mathbf{z}_n + \mathbf{b}^{(1)}\right) + \mathbf{b}^{(2)}$$</div>
+<p>비용/시간 속성에 대해 비현실적인 양(+)의 수렴을 방지하기 위해 출력층 변환 함수 <span class="math-inline">$T(\cdot)$</span>를 적용한다 — 가격/비용 속성은 <span class="math-inline">$-\exp(\tilde{\beta}_{nm})$</span>로 엄격한 음의 계수를 강제하고, 비양(non-positive) 속성은 <span class="math-inline">$-\text{ReLU}(-\tilde{\beta}_{nm})$</span>으로 0 또는 음수를 강제하며, 부호 제약이 없는 속성은 <span class="math-inline">$\tilde{\beta}_{nm}$</span> 그대로 둔다.</p>
+<p><strong>(3) ResNet 비선형 잔여 블록 (<span class="math-inline">$\mathcal{F}_{\text{ResNet}}$</span>)</strong></p>
+<p>VLM 임베딩 <span class="math-inline">$\mathbf{h}^{(0)} = e(\mathbf{x}_{i, \text{implicit}})$</span>에 대해 <span class="math-inline">$L$</span>개의 잔여 블록을 거쳐 비선형 상호작용을 학습한다.</p>
+<div class="math-block">$$\mathbf{h}^{(l+1)} = \mathbf{h}^{(l)} + \mathcal{G}^{(l)}\left(\mathbf{h}^{(l)}; \mathbf{\Theta}^{(l)}\right), \quad l = 0, 1, \dots, L-1$$</div>
+<div class="math-block">$$\mathcal{F}_{\text{ResNet}}\Big(e(\mathbf{x}_{i, \text{implicit}})\Big) = \mathbf{w}_{\text{out}}^T \mathbf{h}^{(L)} + b_{\text{out}}$$</div>
+<p><strong>(4) 선택 확률 및 손실 함수 최적화</strong></p>
+<p>전체 효용 <span class="math-inline">$H_{ni}$</span>에 Softmax를 적용해 선택 확률 <span class="math-inline">$P_{ni}$</span>를 계산하고, 음의 로그 우도(NLL)와 <span class="math-inline">$L_2$</span> Regularization을 조인트 최적화한다.</p>
+<div class="math-block">$$P_{ni} = \frac{\exp\left(H_{ni}(x_i, z_n)\right)}{\sum_{j \in C_n} \exp\left(H_{nj}(x_j, z_n)\right)}$$</div>
+<div class="math-block">$$\mathcal{L}(\mathbf{\Theta}) = -\sum_{n=1}^N \sum_{i \in C_n} y_{ni} \log P_{ni} + \frac{\lambda_1}{2} \left\|\mathbf{W}_{\text{TasteNet}}\right\|_2^2 + \frac{\lambda_2}{2} \left\|\mathbf{\Theta}_{\text{ResNet}}\right\|_2^2$$</div>
+<h3>4.4 4단계: XAI 기반 WTP 분해 및 전략적 최적화 피드백 루프</h3>
+<p><strong>(1) XAI 기반 한계 지불의사금액(WTP) 역산 수식</strong></p>
+<p>PyTorch 자동 미분 및 Integrated Gradients / SHAP 기법을 적용하여 정형 및 비정형 속성의 WTP를 역산한다.</p>
+<div class="math-block">$$\text{WTP}_{n, k} = -\frac{\frac{\partial H_{ni}}{\partial x_{i, k}}}{\frac{\partial H_{ni}}{\partial x_{i, \text{price}}}}$$</div>
+<ul>
+<li>정형 속성 <span class="math-inline">$m$</span>의 WTP: <span class="math-inline">$\text{WTP}_{n, m}^{\text{explicit}} = -\dfrac{\beta_{nm}(z_n) + \beta_{\text{base}, m}}{\beta_{n, \text{price}}(z_n) + \beta_{\text{base}, \text{price}}}$</span></li>
+<li>비정형 속성 <span class="math-inline">$k$</span>의 WTP: <span class="math-inline">$\text{WTP}_{n, k}^{\text{implicit}} = -\dfrac{\frac{\partial \mathcal{F}_{\text{ResNet}}}{\partial e_k} \cdot \frac{\partial e_k}{\partial x_{i, k}^{\text{implicit}}}}{\beta_{n, \text{price}}(z_n) + \beta_{\text{base}, \text{price}}}$</span></li>
+</ul>
+<p><strong>(2) 생성형 최적화 피드백 루프 (Generative Feedback Loop)</strong></p>
+<p>Conjoint Engine이 계산한 대안별 선택 확률 <span class="math-inline">$P_{ni}$</span>, 점유율, WTP 수치를 보상 신호(Reward Signal)로 활용하여 1단계 LLM 프롬프트를 강화학습(RLHF) 또는 In-Context Optimization 방식으로 자동 갱신함으로써, 최적의 전략 대안으로 선택지를 수렴시킨다.</p>
+</section>
+<section>
+<h2>5. 시스템 구현 방안 및 개발 로드맵</h2>
+<h3>5.1 추천 테크 스택 (Tech Stack)</h3>
+<table>
+<tr><th>컴포넌트</th><th>추천 기술/라이브러리</th><th>역할</th></tr>
+<tr><td>딥러닝 프레임워크</td><td>PyTorch 2.x</td><td>TasteNet-ConjointNet 이중 신경망 및 autograd 미분 구현</td></tr>
+<tr><td>LLM 생성 엔진</td><td>LangChain, OpenAI API(GPT-4o), Claude 3.5</td><td>도메인 제약 기반 전략 대안 텍스트/JSON 생성</td></tr>
+<tr><td>VLM &amp; 이미지 생성</td><td>OpenCLIP, SigLIP, Diffusers(FLUX/SD)</td><td>시각 속성 임베딩 추출 및 디자인 컨셉 이미지 합성</td></tr>
+<tr><td>XAI 모듈</td><td>Captum, SHAP</td><td>Integrated Gradients 기반 비정형 속성 WTP 역산</td></tr>
+<tr><td>데이터 및 서빙</td><td>Pandas, NumPy, FastAPI</td><td>데이터 전처리 및 전략 의사결정 대시보드 API 구성</td></tr>
+</table>
+<h3>5.2 4단계 실전 개발 로드맵</h3>
+<pre><code>[Phase 1: 코어 딥러닝 검증]   ──&gt; TasteNet + ConjointNet 코어 PyTorch 이중 신경망 및 부호 제약 구현 (Swissmetro 데모)
+[Phase 2: 비정형 표현 연동]   ──&gt; VLM/OpenCLIP 임베딩 파이프라인 연동 및 오토인코더 준지도 학습(SSL) 완성
+[Phase 3: 생성형 결합 시스템] ──&gt; LLM 선택지 능동 생성기 구축 및 정형+비정형 통합 선택 예측 파이프라인 연계
+[Phase 4: 최적화 &amp; UI 서빙]   ──&gt; XAI 기반 WTP 분해 알고리즘 적용 및 전략 최적화 피드백 루프 대시보드 완성</code></pre>
+</section>
+<section>
+<h2>6. 실무적 확장 응용 시나리오</h2>
+<p>본 프레임워크는 의사결정의 트레이드오프(Trade-off)가 존재하는 다양한 영역에 확장 적용된다.</p>
+<h3>6.1 차세대 신제품 기획 프로세스 혁신 (Product Planning)</h3>
+<ul>
+<li><strong>적용 방식</strong> — 기획자가 "차세대 도심형 전기 SUV" 주제와 가격 범위를 입력하면, LLM/VLM이 100여 개의 디자인 이미지 및 스펙 카드를 자동 창출한다.</li>
+<li><strong>실무 효과</strong> — 정형 스펙뿐만 아니라 "외관 조형미", "실내 감성"의 가치를 WTP(원화 단위)로 역산하고, 세그먼트별 최적 트림 및 가격을 수립한다.</li>
+</ul>
+<h3>6.2 신규 서비스 기획 및 구독 요금제 설계 (Service Planning)</h3>
+<ul>
+<li><strong>적용 방식</strong> — SaaS 또는 핀테크 서비스의 구독 등급(Basic/Pro/Enterprise) 기능 패키지, UI/UX 흐름, SLA 고객 지원 옵션 대안을 생성한다.</li>
+<li><strong>실무 효과</strong> — "24시간 전담 상담원 배치", "UI의 직관성"과 같은 정성적 서비스 요소가 월 구독료에 미치는 가치(+15,000원/월 등)를 도출하고 최적 요금제를 설계한다.</li>
+</ul>
+<h3>6.3 전략적 목표 수립 및 OKR/KPI 다중 목표 최적화 (Goal Setting &amp; OKRs)</h3>
+<ul>
+<li><strong>적용 방식</strong> — 한정된 자원 속에서 충돌하는 다중 목표(매출 성장 vs 영업이익률 vs 신제품 출시) 시나리오 패키지를 LLM이 생성한다.</li>
+<li><strong>실무 효과</strong> — 임원진 및 이해관계자의 선택 행동으로부터 조직 내 암묵적 위험 수용도(Risk Tolerance)와 가중치를 역추론하여, 조직적 합의를 극대화하는 파레토 최적 OKR(Pareto-Optimal OKRs)을 결정한다.</li>
+</ul>
+</section>
+<section>
+<h2>7. 실증 데이터셋 및 검증 평가 계획</h2>
+<h3>7.1 데이터셋 구성</h3>
+<ul>
+<li><strong>Swissmetro Mode Choice Data</strong> — 10,692개 관측치. TasteNet 취향 이질성 및 시간가치(VOT) 추정 정확도 검증.</li>
+<li><strong>Moral Machine Dataset</strong> — 15,224,624개 선택 데이터. 오토인코더 준지도 학습(SSL) 효율성 검증.</li>
+<li><strong>Car Preference Dataset</strong> — 차량 비교 데이터. ResNet 잔여 블록의 비선형 상호작용 학습 성능 검증.</li>
+<li><strong>신규 수집 Multi-modal Dataset</strong> — 차량 외관 이미지, 텍스트 설명, 사용자 선택 이력을 포함한 멀티모달 데이터셋 (N=20,000 이상).</li>
+</ul>
+<h3>7.2 평가 지표 (Evaluation Metrics)</h3>
+<table>
+<tr><th>평가 영역</th><th>평가 지표</th><th>설명 및 검증 기준</th></tr>
+<tr><td>예측 성능</td><td>ACC, AUC, NLL</td><td>Test Set 기준 선택 예측 정확도, ROC 면적, 음의 로그 우도</td></tr>
+<tr><td>경제학적 타당성</td><td>VOT/WTP MAE, RMSE</td><td>Ground Truth 대비 지불의사금액/시간가치 추정 오차</td></tr>
+<tr><td>탄력성 신뢰성</td><td>Disaggregate Elasticity</td><td>가격/시간 변화에 따른 수요 변화율의 음(-)의 부호 유지율</td></tr>
+<tr><td>XAI 안정성</td><td>SHAP/IG Value Stability</td><td>비정형 시각/텍스트 속성의 효용 기여도 산출 분산 및 안정성</td></tr>
+</table>
+</section>
+<section>
+<h2>8. 연구 추진 일정 및 기대 효과</h2>
+<h3>8.1 연차별 추진 일정 (3개년 계획)</h3>
+<pre><code>[1년차] LLM/VLM 비정형 선택지 능동 생성기 &amp; VLM 임베딩 암묵적 속성 추출 파이프라인 구축
+[2년차] Dual-Neural Conjoint Engine 구축, 부호 제약 및 XAI WTP 분해 알고리즘 구현
+[3년차] 멀티모달 실증 데이터 검증, 전략 최적화 피드백 루프 완성 및 제품/서비스/OKR 실무 적용</code></pre>
+<h3>8.2 기대 효과</h3>
+<ul>
+<li><strong>학술적 기여</strong> — 생성형 AI와 이산 선택 이론을 결합한 최초의 엔드투엔드 프레임워크 제시, TasteNet과 ConjointNet의 수식적 통합, 딥러닝 이산 선택 모델의 XAI 기반 WTP 분해 정립.</li>
+<li><strong>실무적 기여</strong> — 신제품/서비스 기획 리서치 비용 50% 이상 절감, 정성적 디자인 및 감성 가치의 정량적 원화 산출, 데이터 기반 최적 OKR 목표 도출 지원.</li>
+</ul>
+</section>
+<section>
+<h2>9. 참고 문헌 (References)</h2>
+<ul>
+<li>Awad, E., Dsouza, S., Kim, R., Schulz, J., Henrich, J., Shariff, A., Bonnefon, J. F., &amp; Rahwan, I. (2018). The Moral Machine experiment. <em>Nature</em>, 563(7729), 59-64.</li>
+<li>Green, P. E., Krieger, A. M., &amp; Wind, Y. (2001). Thirty years of conjoint analysis: Reflections and prospects. <em>Interfaces</em>, 31(3_supplement), S56-S73.</li>
+<li>Han, Y., Pereira, F. C., Ben-Akiva, M., &amp; Zegras, C. (2020). A neural-embedded discrete choice model: Learning taste representation with strengthened interpretability. <em>Transportation Research Part B: Methodological</em> / arXiv preprint arXiv:2002.00922v2.</li>
+<li>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2015). Deep residual learning for image recognition. arXiv preprint arXiv:1512.03385.</li>
+<li>Kingma, D. P., &amp; Welling, M. (2013). Auto-encoding variational Bayes. arXiv preprint arXiv:1312.6114.</li>
+<li>Sifringer, B., Lurkin, V., &amp; Alahi, A. (2020). Enhancing discrete choice models with representation learning. <em>Transportation Research Part B: Methodological</em>, 140, 236-261.</li>
+<li>Zhang, Y., Chen, F., Hakimi, S., Hakimi, T., Filipowicz, A., Chen, Y. Y., Iliev, R., Arechiga, N., Murakami, K., Lyons, K., Wu, C., &amp; Klenk, M. (2025). ConjointNet: Enhancing conjoint analysis for preference prediction with representation learning. Toyota Research Institute / arXiv preprint arXiv:2503.11710v1.</li>
+</ul>
+</section>
+<section>
+<h2>로드맵과의 연결</h2>
+<p>이 연구계획서는 <a href="roadmap.html">Human-AI 협업 루프 연구 로드맵</a>의 디시전 축 "의식(인식)의 전환 장치" — "AI는 포커싱된 영역에서 벗어나기 어려워 결정에 필요한 전체 보기를 하기 힘들다"는 문제에 대한 <strong>구체적 방법론 후보</strong>다. LLM/VLM이 선택지를 능동적으로 생성하고 비정형 암묵적 속성까지 정량화한다는 것은, AI가 연구자가 미리 정해둔 좁은 틀 밖의 선택지도 만들어낼 수 있게 한다는 뜻이라 — "전체 보기"의 한 구체적인 구현 방식으로 볼 수 있다.</p>
+</section>
+<section>
+<h2>이력</h2>
+<ul>
+<li>2026-11-29 초안 등록 — 최미령 연구원 제안, Grayson이 "의식의 전환 장치"와 연결</li>
+</ul>
+</section>
+
+
+</div>
+</body>
+</html>
