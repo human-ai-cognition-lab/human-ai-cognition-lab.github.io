@@ -11,6 +11,7 @@
 - 배포는 `./scripts/deploy-research-site.sh "커밋 메시지"` 하나로 한다 — `files/webpages/` 전체를 `human-ai-cognition-lab.github.io` 저장소로 push한다.
 - 페이지 간 링크는 **상대경로**(`blogs/roadmap.html` 등)로 쓴다. `chairside-doc://` 주소는 이 사이트 방문자에게는 열리지 않는다.
 - 아직 웹에 안 올라간 문서를 참조해야 할 때는 `<a>` 대신 `<div class="doc-card pending">` + "준비 중" 표시로 둔다(클릭 안 되는 상태를 솔직하게 보여준다). 실제로 올리게 되면 `<a href="파일명.html">`로 바꾼다.
+- 🔴 **`blogs/index.json`이 목록 메타데이터(제목·설명·날짜·상태·축·정본 링크)의 정본이다.** `index.html`의 "연구 활동"·"활동 사항" 카드는 이 파일 내용을 손으로 옮겨 적은 것이다 — 빌드 스크립트는 없다. 새 글을 올리거나 상태가 바뀌면 **먼저 `index.json`을 고치고**, 그다음 `index.html`을 맞춘다. 이 README의 "페이지별 기록"은 각 페이지의 "왜·어떻게"(의도·정본과의 차이)를 설명하는 자리고, "무엇이 목록에 있나"는 `index.json`을 본다.
 
 ## 페이지별 기록
 
@@ -37,17 +38,11 @@
 - **의도**: 디시전 루프 개념을 처음 보는 사람도 읽을 수 있게 풀어쓴 전체 리포트.
 - **정본과 다른 점**: 헤더·블록쿼트·푸터의 `chairside-doc://` 링크(원문·근거판·개념 정리·비판적 검토)는 아직 웹에 없어 전부 "준비 중" 텍스트로 바꿨다.
 
-## 다음에 올릴 문서 (md 정본은 있는데 아직 웹에 없음)
+## 다음에 올릴 문서
 
-- [개념 정리](chairside-doc://VcKvoBHlnb5K) — `blogs/decision-loop-report.html`이 이미 그 확장판이라, 그대로 올릴지 생략할지 결정 필요
-- [원문·근거판](chairside-doc://VcKt4IOcWXF7)
-- [비판적 검토 기록](chairside-doc://VcKylATLHt1z)
-- [연구계획서(생성형 컨조인트)](chairside-doc://VcLysQQf88Zc)
-- [생성형 컨조인트 비판적 검토](chairside-doc://VcM1LpxpgC7W)
-- [OKR 기반 개념 제안](chairside-doc://VcMxA5Wd50WW)
-- [AI-사람 간 협업 건강도 평가 방법](chairside-doc://VcLs1XXyd8bt)
+`blogs/index.json`의 `posts` 배열에서 `"status": "pending"` 또는 `"draft"`인 항목이 아직 안 올라간 문서다 — 여기 따로 다시 적지 않는다(두 곳에 적으면 한쪽이 낡는다). `note` 필드에 올릴 때 주의할 점(겹치는 문서 등)이 적혀 있다.
 
-올릴 때마다: ① 새 파일을 `blogs/`에 만든다 ② 위 목록에서 지운다 ③ `index.html`의 해당 `pending` 카드를 실제 링크(`blogs/파일명.html`)로 바꾼다.
+올릴 때마다: ① 새 파일을 `blogs/`에 만든다 ② `index.json`에서 해당 항목의 `status`를 `"published"`로, `path`를 실제 경로로 채운다 ③ `index.html`의 해당 `pending` 카드를 실제 링크(`blogs/파일명.html`)로 바꾼다.
 
 ## 배포 인프라
 
