@@ -101,11 +101,21 @@
   }
 
   /* 소개 탭 */
-  .about-lead{color:var(--sub);font-size:14.5px;margin:0 0 24px;max-width:600px}
+  .about-lead{color:var(--sub);font-size:14.5px;margin:0 0 24px}
   .question{
-    background:var(--ai-bg);border:1.5px solid var(--ai);border-radius:12px;
-    padding:18px 22px;font-size:15px;font-weight:700;color:var(--ai);margin-bottom:32px;
+    position:relative;background:var(--ai-bg);border-radius:16px;
+    padding:26px 28px 26px 38px;margin-bottom:32px;
   }
+  .question::before{
+    content:"";position:absolute;left:14px;top:16px;bottom:16px;width:4px;
+    background:var(--ai);border-radius:4px;
+  }
+  .question .q-label{
+    display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ai);margin-bottom:10px;
+  }
+  .question .q-text{display:block;font-size:19px;font-weight:700;color:var(--ink);line-height:1.5}
+  .question .q-caption{display:block;font-size:12.5px;color:var(--sub);margin-top:10px;font-weight:400}
   .struct-grid{display:flex;flex-wrap:wrap;gap:14px}
   .struct-card{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px rgba(28,31,38,.04), 0 2px 8px rgba(28,31,38,.04)}
   .struct-card .tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--sub);text-transform:uppercase;margin-bottom:8px}
@@ -120,6 +130,13 @@
   .notice-item .date{flex:none;width:64px;font-size:12px;color:var(--sub);padding-top:1px}
   .notice-item .title{font-size:13.5px;font-weight:700;margin-bottom:3px}
   .notice-item .desc{font-size:12.5px;color:var(--sub);line-height:1.6}
+
+  .axis-block{margin-bottom:28px}
+  .axis-block h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 6px}
+  .axis-block .axis-desc{font-size:13.5px;color:var(--sub);margin:0 0 12px}
+  .axis-block .task-list{margin:0;padding-left:0;list-style:none}
+  .axis-block .task-list li{font-size:13.5px;color:var(--ink);margin-bottom:8px;line-height:1.6}
+  .axis-block .task-list li strong{color:var(--ai)}
 
   /* 멤버 탭 */
   .members{display:flex;flex-wrap:wrap;gap:14px}
@@ -252,29 +269,33 @@
 
   <!-- 소개 -->
   <section class="panel active" id="panel-about">
-    <p class="about-lead">신호·정보·목적·책임이 데이터로 존재하지 않는 복합적 환경 — 기업 경영·조직 관리·전문 서비스업 전반에서, 사람과 AI가 협업하는 구조를 연구합니다.</p>
-    <div class="question">핵심 질문 — 이 연구 전체가 답을 찾아가는 하나의 질문입니다.</div>
-    <div class="struct-grid">
-      <div class="struct-card">
-        <div class="tag core">큰 그림</div>
-        <div class="title">디시전 루프</div>
-        <div class="desc">리더의 지침 → 가설 → 실행 → 근거 → 대안 제시 → 결정. 이 순환을 중심에 놓고 나머지 연구가 각자의 문제를 풀어간다.</div>
-      </div>
-      <div class="struct-card">
-        <div class="title">인지 한계 분석</div>
-        <div class="desc">사람·AI 둘 다 인지적 한계가 있어 장기적 코웍을 유지하기 어렵다.</div>
-      </div>
-      <div class="struct-card">
-        <div class="title">의식의 전환 장치</div>
-        <div class="desc">대안 제시 단계에서 AI의 인지 범위가 사람 지침에 편향되어 좁아진다.</div>
-      </div>
-      <div class="struct-card">
-        <div class="title">코웍 관찰·평가</div>
-        <div class="desc">루프가 지금 잘 돌고 있는지, 정합성·마찰도 지표로 잰다.</div>
-      </div>
+    <div class="section-label" style="margin-top:0">목표</div>
+    <p class="about-lead">복잡하고 불확실한 의사결정 환경에서 사람과 AI가 함께 일하는 방법을 탐구합니다. 기업 경영·조직 관리·전문 서비스업 등 특정 분야에 매이지 않고, 어디에나 적용할 수 있는 일반적인 협업 구조를 찾는 것이 목표입니다.</p>
+
+    <div class="section-label">핵심 질문</div>
+    <div class="question">
+      <span class="q-text">사람과 AI가 지속적으로 좋은 결정을 내리는 구조는 무엇인가?</span>
+      <span class="q-caption">이 연구 전체가 답을 찾아가는 하나의 질문입니다.</span>
+    </div>
+    <div class="section-label">과제</div>
+    <div class="axis-block">
+      <h3>디시전 축</h3>
+      <p class="axis-desc">AI와 인간이 결정을 내리는 방법론을 설계하는 영역입니다. 전략을 한 번 정해지면 고정되는 지시가 아니라 계속 검증되는 가설로 다루고, 근거가 쌓일 때마다 확신과 비중을 조정해 전략이 낡지 않도록 하는 구조를 다룹니다.</p>
+      <ul class="task-list">
+        <li><strong>디시전 루프</strong> — 전략을 가설로 간주해 지속적으로 재검토하는 구조</li>
+        <li><strong>의식의 전환 장치</strong> — 대안 제시 과정에서 AI의 시야가 인간의 지침에 편향되어 좁아지는 문제를 다루는 장치</li>
+      </ul>
+    </div>
+    <div class="axis-block">
+      <h3>워크스페이스 축</h3>
+      <p class="axis-desc">협업이 이루어지는 환경 자체를 개선하는 영역입니다. 사람과 AI 각각이 어떤 인지적 한계를 가지고 있는지 파악하고, 그 한계를 보완하면서 협업이 실제로 건강하게 지속되고 있는지를 관찰·평가하는 것까지 포함합니다.</p>
+      <ul class="task-list">
+        <li><strong>인지 한계 분석</strong> — 인간과 AI 각각의 인지적 한계를 규명</li>
+        <li><strong>코웍 관찰·평가</strong> — 협업의 건강도를 정합성·마찰도로 측정</li>
+      </ul>
     </div>
 
-    <div class="section-label">공지</div>
+    <div class="section-label">활동 사항</div>
     <div class="notice-list">
       <div class="notice-item">
         <div class="date">11.30</div>
