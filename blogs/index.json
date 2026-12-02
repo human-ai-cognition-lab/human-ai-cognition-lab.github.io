@@ -56,20 +56,6 @@
       "sourceDoc": "chairside-doc://VcLs1XXyd8bt"
     },
     {
-      "slug": "decision-loop-concept-origin",
-      "path": null,
-      "status": "pending",
-      "featured": false,
-      "axis": "decision",
-      "tagLabel": "디시전 축",
-      "title": "Human-AI 디시전 루프 — 개념 정리 시작",
-      "desc": "\"전략을 가설로 본다\"는 핵심 아이디어에서 출발한 원문·근거 정리입니다.",
-      "date": "2026-11-15",
-      "dateLabel": "11.15 · 준비 중",
-      "sourceDoc": "chairside-doc://VcKt4IOcWXF7",
-      "note": "개념 정리(VcKvoBHlnb5K)와 같은 선상 — 원문·근거판 쪽. decision-loop-report와 겹칠 수 있어 올릴 때 재검토 필요"
-    },
-    {
       "slug": "generative-conjoint-framework",
       "path": null,
       "status": "draft",
