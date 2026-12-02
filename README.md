@@ -6,8 +6,10 @@
 ## 원칙
 
 - **DB 문서(chairside-doc)가 정본, 여기는 배포용 사본이다.** 내용을 바꾸려면 원칙적으로 정본을 먼저 고치고, 그 내용을 이 폴더의 해당 HTML에 옮겨 적는다.
+- 🔴 **연구 문서(로드맵·리포트 등)는 `blogs/` 폴더 안에 둔다.** `index.html`만 루트에 남긴다 — 문서가 계속 늘어날 걸 대비해 처음부터 분리해뒀다(2026-12-02, Grayson 지시). 새 문서를 올릴 때도 `blogs/새문서.html`로 만든다.
+- 🔴 **`blogs/` 안의 모든 글은 `blogs/blog.css` 하나를 공유한다.** 변수·기본 타이포(`body`·`h1`·`p`·`table`·`blockquote`·`footer`·`.eyebrow`·`.back-nav`)는 거기 있다 — 새 글의 `<head>`에 `<link rel="stylesheet" href="blog.css">`만 넣고, **그 글만의 고유한 다이어그램·카드 스타일만** `<style>`에 적는다. 공통 스타일을 다시 베껴 적지 않는다(두 군데 있으면 한쪽이 낡는다).
 - 배포는 `./scripts/deploy-research-site.sh "커밋 메시지"` 하나로 한다 — `files/webpages/` 전체를 `human-ai-cognition-lab.github.io` 저장소로 push한다.
-- 페이지 간 링크는 **상대경로**(`roadmap.html` 등)로 쓴다. `chairside-doc://` 주소는 이 사이트 방문자에게는 열리지 않는다.
+- 페이지 간 링크는 **상대경로**(`blogs/roadmap.html` 등)로 쓴다. `chairside-doc://` 주소는 이 사이트 방문자에게는 열리지 않는다.
 - 아직 웹에 안 올라간 문서를 참조해야 할 때는 `<a>` 대신 `<div class="doc-card pending">` + "준비 중" 표시로 둔다(클릭 안 되는 상태를 솔직하게 보여준다). 실제로 올리게 되면 `<a href="파일명.html">`로 바꾼다.
 
 ## 페이지별 기록
@@ -24,20 +26,20 @@
 - **주의**: 멤버·연구활동 카드 항목은 수작업으로 관리한다(자동 생성 아님) — 새 멤버·새 소식이 생기면 직접 추가.
 - **옛 버전**: 탭형으로 바꾸기 전 "구조→문서→피드→멤버" 세로 나열형이었다. 리뉴얼 과정은 `home-renewal.html`이라는 별도 파일로 먼저 만들어 비교한 뒤 `index.html`에 합쳤다(그 임시 파일은 합친 뒤 삭제함).
 
-### `roadmap.html`
+### `blogs/roadmap.html`
 - **참조한 정본**: [Human-AI 협업 루프 연구 — 로드맵](chairside-doc://VcQSRlZjILIj) (md)
 - **의도**: 로드맵 정본의 웹 배포본. 전체 구조는 정본과 같다.
-- **정본과 다른 점**: `chairside-doc://` 링크 중 `decision-loop-report.html`로 같이 배포된 문서는 상대경로로 바꿨고, 아직 웹에 없는 문서(개념 정리·원문근거판·비판적검토·연구계획서·컨조인트비판·OKR제안·평가방법)는 `pending` 카드로 바꿨다.
+- **정본과 다른 점**: `chairside-doc://` 링크 중 같은 `blogs/` 폴더에 같이 배포된 `decision-loop-report.html`은 상대경로로 바꿨고, 아직 웹에 없는 문서(개념 정리·원문근거판·비판적검토·연구계획서·컨조인트비판·OKR제안·평가방법)는 `pending` 카드로 바꿨다.
 - **업데이트 방법**: 정본을 고친 뒤, 바뀐 부분만 이 파일에 수동으로 반영 → 아래 "다음에 올릴 문서" 중 하나가 새로 배포되면 해당 `pending` 카드를 `<a href="...">`로 바꾼다.
 
-### `decision-loop-report.html`
+### `blogs/decision-loop-report.html`
 - **참조한 정본**: [Human-AI 디시전 루프 — 개념 정리](chairside-doc://VcKvoBHlnb5K) (md) — ⚠️ 완전히 같은 내용은 아니다. 이 리포트는 개념 정리를 전체 문단·다이어그램으로 풀어쓴 확장판이라, 정본을 고쳐도 이 파일에 자동 반영되지 않는다. 정본을 크게 고치면 이 리포트도 같이 검토해야 한다.
 - **의도**: 디시전 루프 개념을 처음 보는 사람도 읽을 수 있게 풀어쓴 전체 리포트.
 - **정본과 다른 점**: 헤더·블록쿼트·푸터의 `chairside-doc://` 링크(원문·근거판·개념 정리·비판적 검토)는 아직 웹에 없어 전부 "준비 중" 텍스트로 바꿨다.
 
 ## 다음에 올릴 문서 (md 정본은 있는데 아직 웹에 없음)
 
-- [개념 정리](chairside-doc://VcKvoBHlnb5K) — `decision-loop-report.html`이 이미 그 확장판이라, 그대로 올릴지 생략할지 결정 필요
+- [개념 정리](chairside-doc://VcKvoBHlnb5K) — `blogs/decision-loop-report.html`이 이미 그 확장판이라, 그대로 올릴지 생략할지 결정 필요
 - [원문·근거판](chairside-doc://VcKt4IOcWXF7)
 - [비판적 검토 기록](chairside-doc://VcKylATLHt1z)
 - [연구계획서(생성형 컨조인트)](chairside-doc://VcLysQQf88Zc)
@@ -45,7 +47,7 @@
 - [OKR 기반 개념 제안](chairside-doc://VcMxA5Wd50WW)
 - [AI-사람 간 협업 건강도 평가 방법](chairside-doc://VcLs1XXyd8bt)
 
-올릴 때마다: ① 위 목록에서 지운다 ② `roadmap.html`의 해당 `pending` 카드를 실제 링크로 바꾼다 ③ `index.html` "연구 문서" 섹션에도 추가할지 판단한다.
+올릴 때마다: ① 새 파일을 `blogs/`에 만든다 ② 위 목록에서 지운다 ③ `index.html`의 해당 `pending` 카드를 실제 링크(`blogs/파일명.html`)로 바꾼다.
 
 ## 배포 인프라
 
