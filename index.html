@@ -146,19 +146,20 @@
   .axis-block .task-list li strong{color:var(--ink)}
 
   /* 멤버 탭 */
-  .members{display:flex;flex-wrap:wrap;gap:14px}
-  .member{
-    flex:1 1 260px;background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
-    box-shadow:0 1px 2px rgba(28,31,38,.04), 0 2px 8px rgba(28,31,38,.04);
+  .member-list{display:flex;flex-direction:column}
+  .member-item{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:22px 0;border-bottom:1px solid var(--line);
   }
-  .member .avatar{
-    flex:none;width:40px;height:40px;border-radius:50%;background:var(--ai-bg);color:var(--ai);
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  .member-item:first-child{padding-top:0}
+  .member-item:last-child{border-bottom:none}
+  .member-item .avatar{
+    flex:none;width:44px;height:44px;border-radius:50%;background:var(--ai-bg);color:var(--ai);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
   }
-  .member .name{font-size:14.5px;font-weight:700;margin-bottom:3px}
-  .member .role{font-size:12px;color:var(--ai);font-weight:600;margin-bottom:6px}
-  .member .desc{font-size:13px;color:var(--sub);line-height:1.6}
+  .member-item .name{font-size:15px;font-weight:700;margin-bottom:3px}
+  .member-item .role{font-size:12px;color:var(--ai);font-weight:600;margin-bottom:6px}
+  .member-item .desc{font-size:13.5px;color:var(--sub);line-height:1.6}
 
   footer{padding:20px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;margin-top:20px}
 </style>
@@ -247,8 +248,8 @@
 
   <!-- 멤버 -->
   <section class="panel" id="panel-members">
-    <div class="members">
-      <div class="member">
+    <div class="member-list">
+      <div class="member-item">
         <div class="avatar">이</div>
         <div>
           <div class="name">이종옥 (Grayson)</div>
@@ -256,7 +257,7 @@
           <div class="desc">AI 에이전트 개발·연구 및 체이사이드 시스템 개선 리서치의 방향을 정하고 이끕니다.</div>
         </div>
       </div>
-      <div class="member">
+      <div class="member-item">
         <div class="avatar">최</div>
         <div>
           <div class="name">최미령</div>
@@ -264,7 +265,7 @@
           <div class="desc">생성형 전략 의사결정 컨조인트 프레임워크 — LLM/VLM 기반 선택지 생성 방법론을 제안했습니다.</div>
         </div>
       </div>
-      <div class="member">
+      <div class="member-item">
         <div class="avatar">이</div>
         <div>
           <div class="name">이영석</div>
