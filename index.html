@@ -131,12 +131,17 @@
   .notice-item .title{font-size:13.5px;font-weight:700;margin-bottom:3px}
   .notice-item .desc{font-size:12.5px;color:var(--sub);line-height:1.6}
 
-  .axis-block{margin-bottom:28px}
+  .axis-block{margin-bottom:24px;padding-left:16px;border-left:3px solid var(--line)}
+  .axis-block.decision{border-left-color:var(--ai)}
+  .axis-block.workspace{border-left-color:var(--good)}
   .axis-block h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 6px}
-  .axis-block .axis-desc{font-size:13.5px;color:var(--sub);margin:0 0 12px}
+  .axis-block.decision h3{color:var(--ai)}
+  .axis-block.workspace h3{color:var(--good)}
+  .axis-block .axis-desc{font-size:13.5px;color:var(--sub);margin:0 0 14px}
   .axis-block .task-list{margin:0;padding-left:0;list-style:none}
-  .axis-block .task-list li{font-size:13.5px;color:var(--ink);margin-bottom:8px;line-height:1.6}
-  .axis-block .task-list li strong{color:var(--ai)}
+  .axis-block .task-list li{font-size:13.5px;color:var(--ink);margin-bottom:10px;line-height:1.6;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .axis-block .task-list li:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .axis-block .task-list li strong{color:var(--ink)}
 
   /* 멤버 탭 */
   .members{display:flex;flex-wrap:wrap;gap:14px}
@@ -278,15 +283,15 @@
       <span class="q-caption">이 연구 전체가 답을 찾아가는 하나의 질문입니다.</span>
     </div>
     <div class="section-label">과제</div>
-    <div class="axis-block">
-      <h3>디시전 축</h3>
+    <div class="axis-block decision">
+      <h3>디시전 루프 축</h3>
       <p class="axis-desc">AI와 인간이 결정을 내리는 방법론을 설계하는 영역입니다. 전략을 한 번 정해지면 고정되는 지시가 아니라 계속 검증되는 가설로 다루고, 근거가 쌓일 때마다 확신과 비중을 조정해 전략이 낡지 않도록 하는 구조를 다룹니다.</p>
       <ul class="task-list">
         <li><strong>디시전 루프</strong> — 전략을 가설로 간주해 지속적으로 재검토하는 구조</li>
         <li><strong>의식의 전환 장치</strong> — 대안 제시 과정에서 AI의 시야가 인간의 지침에 편향되어 좁아지는 문제를 다루는 장치</li>
       </ul>
     </div>
-    <div class="axis-block">
+    <div class="axis-block workspace">
       <h3>워크스페이스 축</h3>
       <p class="axis-desc">협업이 이루어지는 환경 자체를 개선하는 영역입니다. 사람과 AI 각각이 어떤 인지적 한계를 가지고 있는지 파악하고, 그 한계를 보완하면서 협업이 실제로 건강하게 지속되고 있는지를 관찰·평가하는 것까지 포함합니다.</p>
       <ul class="task-list">
