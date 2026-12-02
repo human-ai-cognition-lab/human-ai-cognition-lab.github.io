@@ -1,5 +1,5 @@
 {
-  "_comment": "blogs/ 글과 index.html '연구 활동'·'활동 사항'에 노출되는 메타데이터의 정본이다. 빌드 스크립트는 없다 — 여길 먼저 고치고, 그 내용을 손으로 index.html에 옮겨 적는다. 각 글 본문의 정본은 chairside-doc(sourceDoc)이고, 이 파일은 '목록에 어떻게 보이는가'만 관리한다.",
+  "_comment": "blogs/ 글과 index.html '연구 활동'·'활동 사항'에 노출되는 메타데이터의 정본이다. 빌드 스크립트는 없다 — 여길 먼저 고치고, 그 내용을 손으로 index.html에 옮겨 적는다. 각 글 본문의 정본은 chairside-doc(sourceDoc)이고, 이 파일은 '목록에 어떻게 보이는가'만 관리한다. author는 각 문서 '이력'에 적힌 작성자를 그대로 따른다(여러 명이면 배열).",
 
   "posts": [
     {
@@ -13,6 +13,7 @@
       "desc": "디시전 루프를 중심에 놓고, 나머지 연구를 \"문제 → 풀이\"로 세부화하는 구조로 전체를 정리했습니다.",
       "date": "2026-11-30",
       "dateLabel": "11.30 업데이트",
+      "authors": ["Grayson"],
       "sourceDoc": "chairside-doc://VcQSRlZjILIj"
     },
     {
@@ -26,6 +27,7 @@
       "desc": "전략을 가설로 보는 디시전 루프 개념을 처음부터 끝까지 풀어쓴 전체 리포트입니다.",
       "date": "2026-11-29",
       "dateLabel": "11.29",
+      "authors": ["Grayson"],
       "sourceDoc": "chairside-doc://VcKvoBHlnb5K",
       "note": "개념 정리(VcKvoBHlnb5K)의 확장판 — 완전히 같은 내용은 아니다"
     },
@@ -40,6 +42,7 @@
       "desc": "디시전 루프의 \"목적\"을 OKR의 O로, \"가설\"을 KR로 대응시킨 새 패러다임 제안입니다.",
       "date": "2026-11-29",
       "dateLabel": "11.29 · 준비 중",
+      "authors": ["Grayson"],
       "sourceDoc": "chairside-doc://VcMxA5Wd50WW"
     },
     {
@@ -53,6 +56,7 @@
       "desc": "개인(심리) 영역과 협업 영역, 2×2 구조로 정합성·마찰도를 재는 평가 틀 초안입니다.",
       "date": "2026-11-29",
       "dateLabel": "11.29 · 준비 중",
+      "authors": ["Grayson"],
       "sourceDoc": "chairside-doc://VcLs1XXyd8bt"
     },
     {
@@ -66,6 +70,7 @@
       "desc": "LLM/VLM이 선택지를 능동적으로 생성하고 암묵적 속성까지 정량화해, 전략적 의사결정을 지원하는 컨조인트 분석 프레임워크 연구계획서입니다.",
       "date": "2026-11-29",
       "dateLabel": "11.29",
+      "authors": ["최미령"],
       "sourceDoc": "chairside-doc://VcLysQQf88Zc",
       "note": "scripts/md-to-blog.mjs(자체 제작한 md→html 변환기)로 2026-12-02 변환해 올림 — 수식은 KaTeX(CDN)가 브라우저에서 렌더링한다."
     }
