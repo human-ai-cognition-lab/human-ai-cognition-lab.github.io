@@ -1,6 +1,0 @@
-# mdbook build output (built from research-book in CI, not committed)
-/book
-
-# Misc
-.DS_Store
-.gstack/
