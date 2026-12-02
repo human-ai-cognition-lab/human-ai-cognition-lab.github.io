@@ -113,6 +113,14 @@
   .struct-card .title{font-size:14px;font-weight:700;margin-bottom:6px}
   .struct-card .desc{font-size:12.5px;color:var(--sub);line-height:1.6}
 
+  .section-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:36px 0 14px}
+  .notice-list{display:flex;flex-direction:column}
+  .notice-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .notice-item:last-child{border-bottom:none}
+  .notice-item .date{flex:none;width:64px;font-size:12px;color:var(--sub);padding-top:1px}
+  .notice-item .title{font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .notice-item .desc{font-size:12.5px;color:var(--sub);line-height:1.6}
+
   /* 멤버 탭 */
   .members{display:flex;flex-wrap:wrap;gap:14px}
   .member{
@@ -210,16 +218,6 @@
         </div>
       </div>
 
-      <div class="post-card pending">
-        <div class="thumb cat-note"></div>
-        <div class="body">
-          <div class="tag note">공지</div>
-          <div class="title">연구 사이트 개편</div>
-          <div class="desc">mdBook 기반 파이프라인을 걷어내고, 순수 HTML로 직접 운영하는 방식으로 전환했습니다.</div>
-          <div class="date">11.30</div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -273,6 +271,17 @@
       <div class="struct-card">
         <div class="title">코웍 관찰·평가</div>
         <div class="desc">루프가 지금 잘 돌고 있는지, 정합성·마찰도 지표로 잰다.</div>
+      </div>
+    </div>
+
+    <div class="section-label">공지</div>
+    <div class="notice-list">
+      <div class="notice-item">
+        <div class="date">11.30</div>
+        <div>
+          <div class="title">연구 사이트 개편</div>
+          <div class="desc">mdBook 기반 파이프라인을 걷어내고, 순수 HTML로 직접 운영하는 방식으로 전환했습니다.</div>
+        </div>
       </div>
     </div>
   </section>
