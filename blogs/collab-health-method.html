@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-사람 간 협업 건강도 평가 방법 (Draft)</title>
+<link rel="stylesheet" href="blog.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  .wrap{max-width:760px;margin:0 auto}
+  header{margin-bottom:48px}
+  header .meta{color:var(--sub);font-size:13px}
+  section{margin:44px 0}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 10px}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.55}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .math-block{overflow-x:auto;margin:18px 0}
+  .doc-ref.pending{color:var(--line);border-bottom:1px dashed var(--line)}
+  footer .pending{color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back-nav" href="../index.html#docs">← 홈으로</a>
+
+<header>
+  <span class="eyebrow">인간·AI 인지 연구팀 · 평가 방법 (Draft)</span>
+  <h1>AI-사람 간 협업 건강도 평가 방법 (Draft)</h1>
+  <div class="meta">작성: Grayson · 2026-11-29</div>
+</header>
+
+<blockquote><p>이 협업의 정합성과 건강 상태를 수치화할 수 있는 방법론.</p>
+<p>상태: Draft · 정성적 틀 — 수치화는 다음 단계 · 작성: Grayson · 2026-11-29</p>
+<p><a href="roadmap.html">Human-AI 협업 루프 연구 — 로드맵</a>의 워크스페이스 축 — "코웍 관찰·평가 — 코디네이터로서의 AI"의 상세.</p></blockquote>
+<section>
+<h2>대화의 평가 요소</h2>
+<pre><code>목적 → 의도 → 지시·지침 → 해석·행동 → 평가반응</code></pre>
+<table>
+<tr><th>#</th><th>요소</th><th>정의</th><th>비고</th></tr>
+<tr><td>1</td><td><strong>목적</strong></td><td>일을 시작할 때 이미 주어진 값(마케팅·경영·연구의 목적 등)</td><td>대화 안에서 추정하지 않는다 — 대체로 명확하고, 애매한 경우는 예외적</td></tr>
+<tr><td>2</td><td><strong>의도</strong></td><td>사람이 가지는 내재된 의도</td><td>스스로 선언하는 값이 아니라 지시·행동을 관찰해 파악한다. 예: "병원 홍보"가 목적이어도 속으로 "나를 PR하고 싶다"는 의도가 있을 수 있다. 목적과 1:1로 수렴하지 않는다</td></tr>
+<tr><td>3</td><td><strong>지시·지침</strong></td><td>사람이 실제로 입 밖에 낸 말, 내린 지시</td><td>의도가 겉으로 반영되는 자리. 한 번의 지시가 의도를 온전히 못 담을 수 있다(산에 가고 싶다면서 바다로 가자고 지시하는 식) — 그래서 의도는 누적된 지시·행동을 보고 읽는다</td></tr>
+<tr><td>4</td><td><strong>해석·행동</strong></td><td>AI가 지시를 해석하고, 그 해석을 바탕으로 한 행동</td><td>—</td></tr>
+<tr><td>5</td><td><strong>평가반응</strong></td><td>그 행동에 대한 사람의 평가적 반응</td><td>—</td></tr>
+</table>
+</section>
+<section>
+<h2>평가 지표</h2>
+<p>"정합성"·"마찰도"는 공통 용어이고, <strong>개인(심리)</strong>과 <strong>협업</strong> 두 영역에 각각 적용된다. 체인의 구간이 아니라 같은 루프를 보는 다른 질문(렌즈)이며, 겹쳐도 된다.</p>
+<p><strong>[개인의 심리적 영역]</strong></p>
+<table>
+<tr><th>지표</th><th>보는 것</th><th>설명</th></tr>
+<tr><td><strong>의도의 정합성</strong></td><td>의도 vs 목적</td><td>사람의 내재된 의도가 목적과 얼마나 가까운가</td></tr>
+<tr><td><strong>의도의 마찰도</strong></td><td>의도 자체의 동요</td><td>거리가 아니라 <strong>흔들림</strong>이다 — "이렇게도 하고 싶고 저렇게도 하고 싶은" 것처럼, 의도 자체가 하나로 정리되지 않고 오락가락하는 정도</td></tr>
+</table>
+<p><strong>[협업의 영역]</strong></p>
+<table>
+<tr><th>지표</th><th>보는 것</th><th>설명</th></tr>
+<tr><td><strong>협업의 정합성</strong></td><td>결과 vs 목적</td><td>전체 루프의 결과가 목적에 얼마나 부합하는가. 완전한 일치를 기대하지 않는다</td></tr>
+<tr><td><strong>협업의 마찰도</strong></td><td>AI-사람 상호작용</td><td>대화 자체가 얼마나 매끄러운가 — AI와 사람이 어느 정도의 마찰을 일으키는가</td></tr>
+</table>
+<p>🔑 <strong>개인 영역이 협업 영역의 상한을 정한다</strong>: 의도의 정합성·마찰도가 좋지 않으면(의도가 목적과 멀거나, 의도 자체가 계속 흔들리면) 협업 영역이 아무리 매끄러워도 전체 효율은 높아질 수 없다는 가설이다.</p>
+<p>💡 <strong>진단 활용</strong>: 협업의 정합성과 의도의 정합성을 함께 보면 쓸모가 있다 — 협업의 정합성(결과)이 낮은데 의도의 정합성이 높다면, 어긋남은 사람 쪽이 아니라 그 이후(지시 전달·AI의 해석·실행)에서 생겼다는 신호다.</p>
+<p>⚠️ 이 네 지표로 실제 측정이 가능한지는 아직 검증되지 않았다 — 다음 과제.</p>
+</section>
+<section>
+<h2>코디네이터의 역할</h2>
+<p>이 구조에서 <strong>코디네이터</strong>는 대화를 읽고, 요소를 분석하여 평가하는 역할을 하는 사람 또는 AI다.</p>
+</section>
+<section>
+<h2>디시전 루프와의 관계</h2>
+<p>이 틀은 <a href="decision-loop-report.html">디시전 루프 리포트</a> 7절이 말하는 <strong>좋은 팀웍(지속성·심리적 안정감·파트너십·보정)</strong>이 실제로 이루어지고 있는지를 재는 평가 방법론이다.</p>
+<p>기본적으로는 평가 방법이지만, 코디네이터가 대화에 개입해 조율을 시도하면 — 디시전 조율이라는 무거운 역할을 뺀 <strong>마이크로한 협업 루프</strong>로도 볼 수 있다.</p>
+</section>
+<section>
+<h2>이력</h2>
+<ul>
+<li>2026-11-29 초안 작성 (Grayson)</li>
+<li>2026-11-29 여러 차례 리뷰·정리 반영 (Grayson 지시) — 평가 요소·지표 라벨 정교화, 표 형식으로 정리, "정합성"·"마찰도"를 공통 용어로 2개 영역 × 2개 지표 구조로 재편</li>
+</ul>
+</section>
+
+
+</div>
+</body>
+</html>

@@ -47,15 +47,15 @@
     },
     {
       "slug": "collab-health-method",
-      "path": null,
-      "status": "pending",
+      "path": "blogs/collab-health-method.html",
+      "status": "published",
       "featured": false,
       "axis": "workspace",
       "tagLabel": "워크스페이스 축",
       "title": "AI-사람 간 협업 건강도 평가 방법",
       "desc": "개인(심리) 영역과 협업 영역, 2×2 구조로 정합성·마찰도를 재는 평가 틀 초안입니다.",
       "date": "2026-11-29",
-      "dateLabel": "11.29 · 준비 중",
+      "dateLabel": "11.29",
       "authors": ["Grayson"],
       "sourceDoc": "chairside-doc://VcLs1XXyd8bt"
     },
