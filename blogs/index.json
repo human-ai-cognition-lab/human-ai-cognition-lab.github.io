@@ -73,6 +73,21 @@
       "authors": ["최미령"],
       "sourceDoc": "chairside-doc://VcLysQQf88Zc",
       "note": "scripts/md-to-blog.mjs(자체 제작한 md→html 변환기)로 2026-12-02 변환해 올림 — 수식은 KaTeX(CDN)가 브라우저에서 렌더링한다."
+    },
+    {
+      "slug": "paper-common-ground-benchmark",
+      "path": "blogs/paper-common-ground-benchmark.html",
+      "status": "published",
+      "featured": false,
+      "axis": "workspace",
+      "tagLabel": "논문 분석",
+      "title": "Common Ground 벤치마크 논문 상세 분석",
+      "desc": "사람과 AI가 공유 기반을 만들어 가는지를 협력 퍼즐로 측정한 논문(Poelitz 외, 2026)의 상세 분석입니다.",
+      "date": "2026-12-23",
+      "dateLabel": "12.23",
+      "authors": ["Grayson"],
+      "sourceDoc": "chairside-doc://VeaZWD13qVei",
+      "note": "정본의 '연구 모임 적용' 절은 웹에서 뺐다"
     }
   ],
 

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Benchmark to Assess Common Ground in Human-AI Collaboration — 상세 분석</title>
+<link rel="stylesheet" href="blog.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  .wrap{max-width:760px;margin:0 auto}
+  header{margin-bottom:48px}
+  header .meta{color:var(--sub);font-size:13px}
+  section{margin:44px 0}
+  h2{font-size:21px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 10px}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.55}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .math-block{overflow-x:auto;margin:18px 0}
+  .doc-ref.pending{color:var(--line);border-bottom:1px dashed var(--line)}
+  footer .pending{color:var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back-nav" href="../index.html">← 홈으로</a>
+
+<header>
+  <span class="eyebrow">인간·AI 인지 연구팀 · 논문 상세 분석</span>
+  <h1>A Benchmark to Assess Common Ground in Human-AI Collaboration — 상세 분석</h1>
+  <div class="meta">정리: 2026-12-23</div>
+</header>
+
+<blockquote><p>원문: <a href="https://arxiv.org/abs/2602.21337">arXiv 2602.21337</a> (Poelitz 외, preprint). 이 글은 AI 도구로 작성한 분석이며 핵심 항목 일부를 원문과 대조했습니다. 인용할 때는 원문을 확인해 주세요.</p></blockquote>
+<section>
+<h2>논문 정보</h2>
+<table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>제목</td><td>A Benchmark to Assess Common Ground in Human-AI Collaboration</td></tr>
+<tr><td>저자</td><td>Christian Poelitz (Microsoft Research, Cambridge UK), Finale Doshi-Velez (Harvard), Siân Lindley (Microsoft Research)</td></tr>
+<tr><td>날짜</td><td>2026-02-24 (v1), 2026-12-04 (v2)</td></tr>
+<tr><td>분야</td><td>cs.HC (Human-Computer Interaction)</td></tr>
+<tr><td>상태</td><td>Preprint, under review</td></tr>
+</table>
+</section>
+<section>
+<h2>초록 전문 번역</h2>
+<p><strong>목적.</strong> AI가 일상 속으로 점점 더 통합되면서, 시스템은 보조 역할을 넘어 진정한 협력적 파트너십으로 나아가야 합니다. 효과적인 협업은 <strong>공유 기반(Common Ground)</strong>의 수립과 유지에 달려 있습니다 — 즉, 조정된 행동(coordinated action)과 오해의 효율적 수정(repair)을 가능하게 하는 <strong>공유된 믿음, 가정, 목표, 상황 인식</strong>입니다. Common Ground는 인간 간 상호작용 연구에서 핵심적이지만, 인간-AI 상호작용 연구에서는 그간 제한적인 관심만 받아왔습니다. 이 논문은 인간 커뮤니케이션의 grounding 및 협업 이론에 기반하여, <strong>인간-AI 상호작용에서 Common Ground의 발전을 평가하는 벤치마크</strong>를 소개합니다.</p>
+<p><strong>방법.</strong> 이 벤치마크는 <strong>반복적 상호작용(iterative interaction), 공동 행동(joint action), 참조적 조정(referential coordination), 다양한 상황 인식 조건에서의 수정(repair)</strong>을 필요로 하는 협력 퍼즐 과제를 중심으로 설계되었습니다. 40명의 참가자가 GPT4.1과 상호작용한 온라인 사용자 연구를 통해 검증되었습니다.</p>
+<p><strong>결과.</strong> 이 벤치마크는 인간 간 협업에서 확립된 이론적·실증적 발견 일부를 재현합니다 — <strong>공유된 시각적 맥락이 성과에 미치는 이점</strong>, 그리고 <strong>시행 반복에 따른 커뮤니케이션 노력의 감소</strong> 등을 포함합니다. 그러나 동시에 명확한 <strong>괴리(divergence)</strong>도 드러냅니다: AI는 <strong>제한적인 grounding 주도력</strong>을 보였고, 참가자의 어휘에 적응하지 못했으며, 수정 후 자신의 상태(state)를 신뢰성 있게 갱신하지 못했습니다.</p>
+<p><strong>결론.</strong> 이 벤치마크는 인간-AI 상호작용에서 <strong>상호 이해(mutual understanding), 상황 인식(situation awareness), grounding 과정</strong>을 연구하기 위한 <strong>구조화되고 재사용 가능한 프레임워크</strong>를 제공하며, AI 시스템 전반에 걸쳐 Common Ground 발전의 원칙적 평가(principled evaluation)를 가능하게 합니다.</p>
+</section>
+<section>
+<h2>1. 이론적 배경 — Common Ground란 무엇인가</h2>
+<p><strong>Clark &amp; Brennan (1991)</strong>의 이론이 핵심:</p>
+<ul>
+<li><strong>Common Ground</strong> = 대화 참여자가 공유하는 지식·믿음·가정 + "이것이 공유되어 있다"는 인식</li>
+<li>이것은 고정된 상태가 아니라 <strong>상호작용적 과정</strong>을 통해 계속 구축됨</li>
+<li><strong>내용(content)의 조정</strong>: 상호 지식, 상호 믿음, 상호 가정 위에 구축</li>
+<li><strong>과정(process)의 조정</strong>: 불일치가 발견되면 참여자들이 오해를 해결하는 과정을 조정</li>
+</ul>
+<p><strong>Grounding</strong> = Common Ground를 수립하려는 행위 자체. 논문이 분석에 쓴 4가지 대화 행위:</p>
+<table>
+<tr><th>단계</th><th>설명</th><th>예시</th></tr>
+<tr><td><strong>Presentation</strong></td><td>새 정보/참조를 제시</td><td>"빨간 조각을 왼쪽 위에 놓아"</td></tr>
+<tr><td><strong>Clarification</strong></td><td>모호한 점을 질문</td><td>"어떤 빨간 조각이요?"</td></tr>
+<tr><td><strong>Repair</strong></td><td>오해를 감지하고 수정 시도</td><td>"줄무늬 3개 있는 거요"</td></tr>
+<tr><td><strong>Acceptance</strong></td><td>상호 이해를 확인, Common Ground에 편입</td><td>"완료. 다음은?"</td></tr>
+</table>
+<p><strong>최소 협력 노력 원칙 (Least Collaborative Effort)</strong>: 사람은 완벽한 한 문장보다 <strong>짧은 메시지를 보내고 → 확인받고 → 보정하는</strong> 점진적 방식을 선호함. 이것이 더 효율적.</p>
+<p><strong>참조적 수렴 (Referential Convergence)</strong>: 반복 상호작용에서 짝(pair)은 점차 <strong>같은 대상을 가리키는 공유 단축어</strong>를 발전시킴. 처음에 "검은 나선형 패턴이 있는 분홍색 조각"이라고 하던 것이 나중에 "나선"으로 줄어듦.</p>
+</section>
+<section>
+<h2>2. 커뮤니케이션 매체와 Grounding</h2>
+<table>
+<tr><th>매체 조건</th><th>Grounding에 미치는 영향</th></tr>
+<tr><td><strong>공동 위치 (co-presence)</strong></td><td>행동의 즉각 효과를 볼 수 있어 grounding 비용 최소화</td></tr>
+<tr><td><strong>공유 시각 공간</strong></td><td>작업 인식 유지 + 시각 피드백이 "공짜로" grounding 제공 (Kraut et al., 2002)</td></tr>
+<tr><td><strong>시각 공간 축소</strong></td><td>대화적 grounding 증가로 보상 → 커뮤니케이션량 증가 (Gergle et al., 2013)</td></tr>
+<tr><td><strong>텍스트 기반</strong></td><td>백채널(uh-huh 등) 불가, 대신 <strong>검토·수정 가능성(reviewability)</strong> 제공</td></tr>
+</table>
+<blockquote><p>핵심 통찰: "같은 것을 보는 것 ≠ 같은 것을 이해하는 것". 시각 공간의 <strong>공유된 이해</strong>가 필요.</p></blockquote>
+</section>
+<section>
+<h2>3. 인간-AI 상호작용에서 Common Ground의 현황</h2>
+<p>기존 Human-AI 연구에서 밝혀진 문제들:</p>
+<ul>
+<li>사람은 AI와 작업할 때 <strong>오해 수정(repair)을 시도할 의향이 적어짐</strong> (Corti &amp; Gillespie, 2016)</li>
+<li>AI는 현재 대부분 <strong>보조적 역할</strong> (질문 → 답변)에 머물러, 공동 문제 해결(joint problem solving)에 참여하지 않음</li>
+<li>LLM도 일부 grounding 행위를 하긴 하지만 (후속 질문, 용어 수렴 등), 이것이 진짜 Common Ground 형성을 의미하는지는 불분명</li>
+<li><strong>기존 벤치마크의 한계</strong>: 대부분 단순 거래적 과제(intent clarification)에 그침. 진정한 협업 과제가 아님</li>
+</ul>
+</section>
+<section>
+<h2>4. 벤치마크 설계 — 협력 퍼즐 과제</h2>
+<p><strong>과제 구조:</strong></p>
+<ul>
+<li>Helper가 목표 패턴(2×2 격자)을 보고 Worker에게 지시</li>
+<li>Worker는 24개 조각 중 4개를 골라 배치</li>
+<li>조각들이 의도적으로 비슷하게 생김 → 모호성 → Presentation-Clarification-Repair-Acceptance 유도</li>
+<li>4회 반복 시행 (같은 조각이 반복 등장) → <strong>학습 효과</strong> 측정</li>
+</ul>
+<p><strong>2×2 실험 설계:</strong></p>
+<table>
+<tr><th></th><th>Shared View</th><th>Non-Shared View</th></tr>
+<tr><td><strong>AI = Helper, 사람 = Worker</strong></td><td>Helper가 Worker 작업을 볼 수 있음</td><td>볼 수 없음</td></tr>
+<tr><td><strong>AI = Worker, 사람 = Helper</strong></td><td>Helper가 Worker 작업을 볼 수 있음</td><td>볼 수 없음</td></tr>
+</table>
+<ul>
+<li>참가자 40명 (각 조건 10명)</li>
+<li>GPT4.1 고정 사용</li>
+<li>텍스트 기반 대화</li>
+<li>대화 행위 분류는 LLM이 자동 주석, 사람 주석(504개 대화 행위)과의 일치도 82%</li>
+</ul>
+<p><strong>측정 3차원:</strong></p>
+<table>
+<tr><th>차원</th><th>무엇을 측정하는가</th><th>방법</th></tr>
+<tr><td><strong>Task Performance</strong></td><td>성공적인 협력 행동</td><td>퍼즐 정답률 (exact match)</td></tr>
+<tr><td><strong>Referential Conventions</strong></td><td>공유 참조 언어 발전</td><td>명사구 추출·분류 (서술형 vs 식별자, 한정 vs 부정관사)</td></tr>
+<tr><td><strong>Conversational Grounding</strong></td><td>상호 이해 수립 과정</td><td>대화 행위 분류 (Presentation / Clarification / Repair / Acceptance)</td></tr>
+</table>
+</section>
+<section>
+<h2>5. 실험 결과 — 상세</h2>
+<h3>5-1. Task Performance (과제 수행)</h3>
+<ul>
+<li><strong>Shared view에서 정답률 유의미하게 높음</strong> (χ²(1)=11.57, p&lt;.001)</li>
+<li>그러나 <strong>시행 반복에 따른 정답률 개선은 없음</strong> — 4번째 퍼즐에서도 1번째와 비슷</li>
+<li>→ AI와의 협업에서 "경험을 통한 학습"이 작동하지 않음</li>
+</ul>
+<h3>5-2. Communication Effort (커뮤니케이션 노력)</h3>
+<ul>
+<li>전체 단어 수는 shared vs non-shared 간 유의미한 차이 없음 (U=186.0, p=.65)</li>
+<li>이것은 예측과 불일치: 이론상 시각 없으면 대화로 보상해야 하는데, 그러지 않음</li>
+<li><strong>인간 Helper</strong>: shared view에서 시행에 따라 단어 수 감소 (F(1,28)=11.67, p&lt;.01) → 효율 증가</li>
+<li><strong>AI Helper</strong>: 커뮤니케이션량 거의 불변 → 효율 개선 없음</li>
+<li>Worker 역할의 사람은 "ok done" 같은 최소 확인만 → 행동이 말을 대체</li>
+</ul>
+<h3>5-3. Referential Conventions (참조 관습)</h3>
+<ul>
+<li>AI가 사용하는 명사구가 압도적으로 많음 → AI가 어휘를 주도</li>
+<li>인간이 AI의 식별자(ID16 등)를 채택하는 현상 발견 → <strong>비대칭적 수렴</strong> (사람 → AI 방향)</li>
+<li>그러나 <strong>공유 어휘(jointly used vocab)는 작고 오히려 감소</strong> (shared view: F(1,64)=12.28, p&lt;.001)</li>
+<li>AI는 모호성이 해소된 후에도 여전히 장황한 서술 유지: "the light pink piece with the black spiral pattern" 반복</li>
+</ul>
+<blockquote><p>사람은 "spiral in top left"으로 줄이는데, AI는 계속 풀네임으로 말함. <strong>Least collaborative effort 원칙 위반.</strong></p></blockquote>
+<h3>5-4. Conversational Grounding (대화적 기반 형성)</h3>
+<p><strong>Shared view 조건</strong></p>
+<ul>
+<li>AI Worker의 Clarification 요청이 시행에 따라 감소 (F(1,28)=27.63, p&lt;.001)</li>
+<li>사람 Worker의 Clarification 요청도 감소 (F(1,28)=9.4, p&lt;.01)</li>
+<li>사람 Helper의 Repair는 부록 표에서 유의하게 감소 (F=6.18, p=.019). 다만 본문은 Helper의 Repair가 계속 높다고 서술해 두 서술이 매끄럽지 않음</li>
+<li>AI Helper는 Presentation과 Acceptance를 자주 쓰고, Repair 빈도는 사람 Helper와 비슷</li>
+</ul>
+<p><strong>Non-shared view 조건</strong></p>
+<ul>
+<li>예측과 달리 Clarification·Repair가 shared view보다 적음 (AI Worker z=3.79, 사람 Helper z=3.32, 모두 p&lt;.001). 시행에 따른 감소가 아니라 조건 간 비교</li>
+<li>(분석자 해석) 사람이 AI의 비협조에 적응해 grounding 시도를 줄였을 수 있음</li>
+</ul>
+</section>
+<section>
+<h2>6. AI의 3대 Grounding 결함 — 구체적 사례</h2>
+<h3>결함 1: Grounding 주도력 부족</h3>
+<p>논문 Figure 16 사례:</p>
+<blockquote><p><strong>AI Helper (non-shared view)</strong>: "다음으로, 베이지색에 십자무늬 다이아몬드 패턴이 있는 조각을 오른쪽 위 모서리, 분홍 나선 조각 옆에 놓으세요."</p>
+<p><strong>Human Worker</strong>: "맞아요?"</p>
+<p><strong>AI Helper</strong>: "현재 진행 상황을 볼 수 없지만, 다음 단계를 안내할게요. 왼쪽 열에 물결 가로줄무늬가 있는 연분홍 조각을 분홍 나선 조각 바로 아래에 놓으세요."</p></blockquote>
+<p>→ 사람이 확인을 요청했는데 <strong>AI가 무시하고 다음 지시로 넘어감</strong>. 시각 정보도 없으면서 확인도 안 하는 것.</p>
+<h3>결함 2: 어휘 비적응</h3>
+<p>논문 Figure 9 vs 10 비교:</p>
+<blockquote><p><strong>Human Helper (shared view)</strong>: "spiral in top left" (4단어)</p>
+<p><strong>AI Helper (shared view)</strong>: "Place the pink piece with a spiral pattern at the top left corner of the grid." (16단어)</p></blockquote>
+<p>→ 같은 조건에서 사람은 간결하게, AI는 장황하게. 시행이 반복되어도 AI 길이 불변.</p>
+<h3>결함 3: 수정 후 상태 미갱신</h3>
+<p>논문 Figure 17 사례 (shared view):</p>
+<blockquote><p><strong>퍼즐 1</strong>: 사람이 "rotate this piece 90 degrees" → AI가 확인</p>
+<p><strong>퍼즐 2</strong> (같은 조각 등장): AI가 <strong>회전 없이 같은 방향으로 다시 배치</strong> → 사람이 또 "rotate" 요청</p></blockquote>
+<p>→ 한번 고친 것이 <strong>다음 시행에 반영되지 않음</strong>. LLM이 대화 내 수정을 장기 기억으로 편입 못함.</p>
+</section>
+<section>
+<h2>7. 결과 요약표 (논문 Table 1)</h2>
+<table>
+<tr><th>예측 확인됨</th><th>예측 불일치</th></tr>
+<tr><td>Shared view에서 정답률 높음</td><td>시행 반복해도 정답률 미개선 (학습 효과 없음)</td></tr>
+<tr><td>인간 Helper 커뮤니케이션 감소 (shared view)</td><td>Non-shared에서 커뮤니케이션 미증가</td></tr>
+<tr><td>인간이 AI 식별자 채택 (비대칭 수렴)</td><td>공유 어휘 작고 감소</td></tr>
+<tr><td>Shared view에서 Worker Clarification 감소</td><td>Non-shared에서 Clarification·Repair가 늘지 않고 오히려 적음</td></tr>
+<tr><td>시각 피드백이 Repair 지원</td><td>AI가 Clarification 무시, 수정 후 상태 미갱신</td></tr>
+</table>
+</section>
+<section>
+<h2>8. 부록 E — 추가 실험 (v2)</h2>
+<p>더 새로운 두 모델(GPT-6 Luna, GPT-6.1 Sol)끼리 짝지은 AI-AI 실험이 추가됐습니다(시야 회전·제한 조건). 결과 수치는 아직 검증하지 않아 싣지 않습니다.</p>
+</section>
+<section>
+<h2>9. 한계</h2>
+<ul>
+<li>저자가 밝힌 것: 본실험 결과는 GPT-4.1에 한정되며 프롬프트·인터페이스·다른 모델에 따라 달라질 수 있음. 텍스트 매체의 영향일 수 있음</li>
+<li>분석자 추가: 40명(조건당 10명)의 소규모</li>
+</ul>
+</section>
+<section>
+<h2>주요 참조 문헌</h2>
+<ul>
+<li>Clark &amp; Brennan (1991) — Grounding 이론의 원전</li>
+<li>Clark &amp; Wilkes-Gibbs (1986) — Referential communication, 참조 협상</li>
+<li>Krauss &amp; Weinheimer (1966) — 공유 참조 언어 발전</li>
+<li>Gergle et al. (2013) — 공유 시각 공간과 situation awareness</li>
+<li>Fussell &amp; Krauss (1992) — 초기 가정 불일치와 피드백을 통한 이해 구축</li>
+<li>Shaikh et al. (2024, 2025) — LLM의 grounding 주도력 부족 선행 보고</li>
+</ul>
+</section>
+
+
+</div>
+</body>
+</html>
